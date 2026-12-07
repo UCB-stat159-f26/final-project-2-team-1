@@ -1,0 +1,8 @@
+AI use log
+
+2026-12-06 — Planning and subsection 1 foundation
+Tool: OpenAI Codex.
+User direction: plan the agreed stops/collisions question, incorporate Project 2 feedback, then implement only the first subsection with individual meaningful commits and pushes.
+Assistance: read the assignment and repository, inspect source metadata during planning, draft research design and requirements checklist, structure the implementation roadmap, and scaffold repository/setup files.
+No analysis findings, student reflections, peer approvals, or teammate contributions have been invented. The user confirmed the proposal was completed and supplied author names/emails. Model and geographic choices are recorded in docs/research-design.md for team review.
+This log describes assistance, not evidence that every team member has reviewed or approved generated material. Update it as work proceeds.
