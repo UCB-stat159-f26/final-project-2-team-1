@@ -21,7 +21,7 @@ Each subsection uses a focused branch and reviewable PR. Commit one coherent cha
 2. Establish one Python package and clear data/notebook/test/output locations; ignore checkpoints and transient files.
 3. Add a pinned foundation environment, environment create/update automation, and honest initial build commands; verify available commands before pushing.
 
-Only subsection 1 is currently authorized for implementation. Later steps are planned, not completed. Full notebook execution, data acquisition, modeling, publishing, and genuine teammate reflections remain later work.
+Subsection 1 is implemented and merged. Later subsections remain planned, not completed. The team is preparing a sequential four-person handoff: Suvan → Ted → James → Yiwei. The master handoff prompt defines each owner’s scope; it does not mean later work has already been performed.
 
 ## Verification across later subsections
 
