@@ -1,62 +1,76 @@
-# Berkeley traffic stops and collisions
+# Traffic stops and collisions in Berkeley
+
+**Authors:** Ted Dodampegamage, Suvan Kapoor, James Wang, and Yiwei Zhao
+
+**Course:** UC Berkeley STAT 159
+
+## Research question
 
 Does the relationship between traffic stops and collisions differ when comparing neighborhoods versus examining changes within the same neighborhood over time?
 
-This final project will compare between-area and within-area associations using BPD stops, collisions, and calls for service. The planned study uses 2024–2025 monthly observations and fixed Census tracts as neighborhood proxies. It studies associations, not causal effects of enforcement.
+Areas with more recorded traffic stops may also have more collisions because of differences in traffic volume, road networks, or activity. That comparison does not necessarily describe what happens when the number of stops changes within the same area. This project will distinguish these between-area and within-area associations using Berkeley Police Department records.
 
-**Authors:** Ted Dodampegamage, Suvan Kapoor, James Wang, and Yiwei Zhao.
+The planned analysis covers January 2024 through December 2025, subject to verification of reporting coverage. Fixed 2020 Census tracts will serve as neighborhood proxies. The analysis will describe associations rather than establish whether traffic stops cause or prevent collisions.
 
-## Current status
+## Data and methods
 
-Subsection 1 establishes the project foundation. Data acquisition, analysis notebooks, findings, personal reflections, and publication are not complete. See the [implementation subsections](docs/implementation-plan.md), [research design](docs/research-design.md), and [requirements/feedback checklist](docs/requirements-checklist.md).
+The project will use three datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search):
 
-See [completed work and verification limits](docs/completed-work.md) for the exact starting state and merged commits.
-
-## Sequential team handoff
-
-**Suvan → Ted → James → Yiwei.** Copy the [master handoff prompt](docs/master-handoff-prompt.md) into your coding harness and set `ACTIVE_MEMBER` to your name. It defines each phase, interfaces, commits, checks, and the handoff gate. Read the [Suvan handoff](docs/handoffs/01-suvan.md) before beginning the data phase.
-
-## Repository layout
-
-| Location | Purpose |
+| Dataset | Intended use |
 | --- | --- |
-| `src/berkeley_traffic/` | One importable Python package for reusable functions |
-| `notebooks/` | Analysis, main report, and About notebooks |
-| `tests/` | Tests added alongside analysis functions |
-| `data/raw/` | Frozen source snapshots |
-| `data/reference/` | Geographic reference inputs |
-| `data/processed/` | Reproducible intermediate data |
-| `outputs/` | Saved figures, tables, and audit artifacts |
-| `docs/` | Design, implementation sequence, and deliverable checklist |
+| Stop Data | Count recorded vehicular stop events by area and month |
+| Collision Data | Count recorded collisions over the same areas and months |
+| Calls for Service | Describe service demand and examine how adjustment for it changes the stop–collision association |
 
-Keep notebook checkpoints and transient build files out of version control. Do not add a second general-purpose scripts directory.
+The analysis will compare area-level averages with changes within areas over time, accounting for shared calendar-month patterns. Data preparation will distinguish stop events from person-level records, document geographic exclusions, and preserve the distinction between missing reporting and zero recorded events. Source snapshots, data dictionaries, and provenance will accompany the analysis.
 
-## Foundation setup and checks
+## Project status
 
-Prerequisites: Git, Make, and Conda (for example, Miniforge). From the repository root:
+The repository currently contains the project structure, Python package scaffold, environment specification, and initial build commands. Data preparation, analysis notebooks, statistical results, the report, and publication are still in development. No research findings are available yet.
+
+## Installation
+
+Install Git, Make, and Conda before running these commands:
 
 ```sh
 git clone https://github.com/UCB-stat159-f26/final-project-2-team-1.git
 cd final-project-2-team-1
-git switch main
 make env
-make check
 conda activate berkeley-traffic
-jupyter lab
 ```
 
-`make env` creates the named environment on the first run, updates it on later runs, and installs the local Python package in editable mode. Set `CONDA=/absolute/path/to/conda` when Conda is not on PATH. The foundation dependencies are pinned; geographic, statistical-modeling, Quarto, and PDF dependencies will be added and verified with their respective subsections.
+`make env` creates the `berkeley-traffic` environment from [environment.yml](environment.yml), or updates it if it already exists, then installs the local Python package in editable mode. If Conda is not on your PATH, use `make env CONDA=/absolute/path/to/conda`.
 
-`make help` lists the current commands. `make test` invokes pytest; with no analysis tests added yet, pytest reports no tests and exits unsuccessfully. `make all` deliberately exits with an explanatory error until the notebook workflow exists. Neither command currently certifies a completed analysis. Website, PDF, data-fetch, and Binder commands will arrive in later subsections.
+The environment specification has not yet been validated through a real installation. Additional analysis and publishing dependencies will be documented as they are introduced.
 
-Foundation verification on the development machine: package import, Python/TOML syntax, whitespace, ignore rules, and Makefile create/update/error control flow were checked. Conda is not installed on that machine, so real environment installation and dependency resolution remain unverified. Mock command checks do not substitute for those installation checks.
+## Execution and testing
 
-## Collaboration
+Run commands from the repository root:
 
-Use focused branches and PRs. Commit a single coherent change with a descriptive message, check it, and push that increment before proceeding. Preserve meaningful commits during merges. Contributions and reflections must describe actual student work; obtain all members' agreement to contribution statements.
+| Command | Purpose and current availability |
+| --- | --- |
+| `make help` | List available commands |
+| `make env` | Create or update the environment and install the package |
+| `make check` | Check package import and Git whitespace; requires the environment |
+| `make test` | Run pytest; no analysis tests have been added yet, so it currently exits with no tests collected |
+| `make all` | Intended entry point for full reproduction; currently exits with an explanatory error because the notebooks are not yet implemented |
+| `jupyter lab` | Open JupyterLab after activating the environment |
 
-## Data and publication
+Full analysis execution, website/PDF generation, and Binder instructions will be added when those workflows are implemented and verified.
 
-Official sources come from the [BPD Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search). Frozen snapshots and data terms will be documented during ingestion. Website, PDF, Binder, and licensing are tracked deliverables; none is advertised as complete yet.
+## Repository structure
 
-AI assistance is recorded in [ai-documentation.txt](ai-documentation.txt).
+| Location | Purpose |
+| --- | --- |
+| `src/berkeley_traffic/` | Reusable Python analysis functions; currently a package scaffold |
+| `notebooks/` | Analysis notebooks, the main report, and author contributions/reflections |
+| `tests/` | Unit and integration tests |
+| `data/raw/` | Frozen source datasets |
+| `data/reference/` | Geographic boundaries and reference inputs |
+| `data/processed/` | Cleaned data and the monthly analysis panel |
+| `outputs/audits/` | Data-quality and exclusion summaries |
+| `outputs/figures/` | Figures used in the analysis and report |
+| `outputs/tables/` | Summary statistics and model results |
+| `docs/` | Supporting project documentation |
+
+The data, test, notebook, and analysis-output directories are reserved for work still in development. Notebook checkpoints, local environments, caches, and temporary builds are excluded from version control.
