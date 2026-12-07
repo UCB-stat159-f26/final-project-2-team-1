@@ -10,6 +10,12 @@ This final project will compare between-area and within-area associations using 
 
 Subsection 1 establishes the project foundation. Data acquisition, analysis notebooks, findings, personal reflections, and publication are not complete. See the [implementation subsections](docs/implementation-plan.md), [research design](docs/research-design.md), and [requirements/feedback checklist](docs/requirements-checklist.md).
 
+See [completed work and verification limits](docs/completed-work.md) for the exact starting state and merged commits.
+
+## Sequential team handoff
+
+**Suvan → Ted → James → Yiwei.** Copy the [master handoff prompt](docs/master-handoff-prompt.md) into your coding harness and set `ACTIVE_MEMBER` to your name. It defines each phase, interfaces, commits, checks, and the handoff gate. Read the [Suvan handoff](docs/handoffs/01-suvan.md) before beginning the data phase.
+
 ## Repository layout
 
 | Location | Purpose |
@@ -32,7 +38,7 @@ Prerequisites: Git, Make, and Conda (for example, Miniforge). From the repositor
 ```sh
 git clone https://github.com/UCB-stat159-f26/final-project-2-team-1.git
 cd final-project-2-team-1
-git switch chore/project-foundation  # while the foundation PR is unmerged
+git switch main
 make env
 make check
 conda activate berkeley-traffic
