@@ -1,0 +1,81 @@
+"""Tests for schema validation, time parsing, and monthly coverage flags."""
+
+import pandas as pd
+import pytest
+
+from berkeley_traffic import coverage
+
+
+def _daily(start, end):
+    return pd.Series(pd.date_range(start, end, freq="D"))
+
+
+def test_validate_schema_lists_all_missing_columns():
+    frame = pd.DataFrame({"Incident Number": ["1"]})
+    with pytest.raises(ValueError, match="CreateDatetime.*Block Address"):
+        coverage.validate_schema(frame, "calls")
+
+
+def test_validate_schema_accepts_complete_frame():
+    frame = pd.DataFrame(columns=coverage.REQUIRED_COLUMNS["stops"])
+    coverage.validate_schema(frame, "stops")
+
+
+def test_parse_stop_times_marks_bad_dates_missing():
+    frame = pd.DataFrame({"StopDate": ["01/31/2024", "13/45/2024", None], "StopTime": ["23:59", "10:00", "10:00"]})
+    times = coverage.parse_event_times(frame, "stops")
+    assert times.iloc[0] == pd.Timestamp("2024-01-31 23:59")
+    assert times.iloc[1:].isna().all()
+
+
+def test_parse_call_times_converts_offsets_to_pacific():
+    frame = pd.DataFrame({"CreateDatetime": ["2024-07-01 00:30:00-07:00", "2024-07-01 08:30:00+00:00", None]})
+    times = coverage.parse_event_times(frame, "calls")
+    assert times.iloc[0] == pd.Timestamp("2024-07-01 00:30")
+    # 08:30 UTC is 01:30 Pacific daylight time on the same day.
+    assert times.iloc[1] == pd.Timestamp("2024-07-01 01:30")
+    assert pd.isna(times.iloc[2])
+
+
+def test_missing_month_is_not_covered_and_not_hidden():
+    times = pd.concat([_daily("2024-01-01", "2024-01-31"), _daily("2024-03-01", "2024-03-31")])
+    table = coverage.assess_monthly_coverage(times, "2024-01", "2024-03").set_index("month")
+    assert table.loc["2024-02", "records"] == 0
+    assert not table.loc["2024-02", "covered"]
+    assert table.loc[["2024-01", "2024-03"], "covered"].all()
+
+
+def test_partial_edge_months_are_not_covered():
+    times = _daily("2024-01-15", "2024-03-10")
+    table = coverage.assess_monthly_coverage(times, "2024-01", "2024-03").set_index("month")
+    assert table["covered"].tolist() == [False, True, False]
+    assert (table.loc[["2024-01", "2024-03"], "reason"].str.contains("span")).all()
+
+
+def test_months_beyond_source_range_are_not_covered():
+    times = _daily("2024-01-01", "2024-02-29")
+    table = coverage.assess_monthly_coverage(times, "2024-01", "2024-04").set_index("month")
+    assert not table.loc["2024-04", "within_span"]
+    assert not table.loc["2024-04", "covered"]
+
+
+def test_low_volume_month_is_flagged():
+    full = _daily("2024-01-01", "2024-03-31").repeat(10)
+    sparse = full[~((full.dt.month == 2) & (full.dt.day > 5))]
+    table = coverage.assess_monthly_coverage(sparse.reset_index(drop=True), "2024-01", "2024-03").set_index("month")
+    assert table.loc["2024-02", "within_span"]
+    assert not table.loc["2024-02", "covered"]
+    assert "median" in table.loc["2024-02", "reason"]
+
+
+def test_coverage_requires_valid_times():
+    with pytest.raises(ValueError):
+        coverage.assess_monthly_coverage(pd.Series([pd.NaT]), "2024-01", "2024-02")
+
+
+def test_frozen_sources_cover_study_window():
+    """Integration check on the committed snapshots."""
+    audit = coverage.build_coverage_audit()
+    assert set(audit["source"]) == {"stops", "collisions", "calls"}
+    assert len(audit) == 3 * 24
+    assert audit["covered"].all()
