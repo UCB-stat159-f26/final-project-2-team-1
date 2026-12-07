@@ -14,6 +14,8 @@ Agreed research question:
 
 > Does the relationship between traffic stops and collisions differ when comparing neighborhoods versus examining changes within the same neighborhood over time?
 
+Use three BPD datasets substantively: Stop Data, Collision Data, and Calls for Service. The primary window is January 2024–December 2025, subject to documented coverage validation. Fixed 2020 Census tracts are explicitly labeled neighborhood proxies. These are observational count associations, not causal estimates or collision-risk rates.
+
 The proposal is already completed. Keep this question; do not generate a new proposal or eight replacement questions. This is an original analysis, not a replication of the 2024 BPD Annual Report.
 
 Team and execution order:
