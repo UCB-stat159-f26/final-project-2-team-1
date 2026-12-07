@@ -18,6 +18,18 @@ These files are the analysis inputs. They are copies of official Berkeley Police
 
 Verify the files with `make data-verify`. Replace them with fresh downloads only deliberately, with `make data-refresh`; a refresh changes the analysis inputs and requires updating this record and the audits.
 
+## Reporting coverage
+
+`python -m berkeley_traffic.coverage` checks each source's schema and writes [`outputs/audits/source_monthly_coverage.csv`](../../outputs/audits/source_monthly_coverage.csv). A month counts as covered only if the source's records span the whole month and its count is at least half the median month in January 2024–December 2025 (rule documented in `src/berkeley_traffic/coverage.py`). In this snapshot all 24 study months pass for all three sources:
+
+| Source | Valid event dates in file | Study-month records (min) | Records without a valid date |
+| --- | --- | --- | --- |
+| Stops (all stop types, person rows) | 2024-01-01 to 2026-05-26 | 221 | 0 |
+| Collisions | 2007-12-03 to 2026-11-01 | 51 | 101 (date and time both empty) |
+| Calls | 2021-01-01 to 2026-12-05 | 4,515 | 82 (all 2021 incident numbers) |
+
+Despite its title, the calls CSV begins in 2021, not 2019; this does not affect the study window. The study window is therefore kept as planned.
+
 ## Item selection
 
 The research design names these three items. Several similarly titled items exist in the same organization. For calls, `272dfb0d…` is the only "2019 - Current" calls CSV still being updated (modified 2026-12-06); `9cd12b63…` and `db6aa90b…` stopped updating in 2024 and 2022, and the calls feature-service tables are not substitutes. The stop CSV is the current RIPA-format release; earlier stop periods use different schemas and fall outside the study window.
