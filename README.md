@@ -12,6 +12,10 @@ Subsection 1 establishes the project foundation. Data acquisition, analysis note
 
 See [completed work and verification limits](docs/completed-work.md) for the exact starting state and merged commits.
 
+## Sequential team handoff
+
+**Suvan → Ted → James → Yiwei.** Copy the [master handoff prompt](docs/master-handoff-prompt.md) into your coding harness and set `ACTIVE_MEMBER` to your name. It defines each phase, interfaces, commits, checks, and the handoff gate. Read the [Suvan handoff](docs/handoffs/01-suvan.md) before beginning the data phase.
+
 ## Repository layout
 
 | Location | Purpose |
