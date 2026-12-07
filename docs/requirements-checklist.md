@@ -7,14 +7,14 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 - [x] Record the team's agreed question and completed proposal status.
 - [x] Record all four authors and contact information.
 - [ ] Use at least three BPD datasets in substantive analysis.
-- [ ] Freeze data or reproducible subsets with provenance and checksums.
+- [x] Freeze data or reproducible subsets with provenance and checksums. Evidence: `data/raw/manifest.json`, `data/raw/README.md`, `make data-verify`.
 - [ ] Import at least four separately defined, documented, tested Python functions.
 - [ ] Provide readable analysis notebooks with intermediate artifacts and saved figures.
 - [ ] Provide one main report notebook with no significant computation.
 - [ ] Explain data assumptions, statistical justification, and limitations.
 - [ ] Include actual contributions agreed upon by all members in an About notebook.
 - [ ] Include a personal reflection from every member in that notebook.
-- [ ] Verify environment creation and updating from environment.yml.
+- [x] Verify environment creation and updating from environment.yml. Evidence: real `make env` create and update runs with Miniforge conda 26.9.4 on macOS arm64 (Ted, `feat/data-snapshots`).
 - [ ] Make all execute every notebook in dependency order.
 - [ ] Set seeds for stochastic work.
 - [ ] Demonstrate meaningful commits, branches, and actual team collaboration.
