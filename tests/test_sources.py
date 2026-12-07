@@ -1,0 +1,81 @@
+"""Tests for snapshot freezing and verification helpers."""
+
+import gzip
+import json
+
+import pytest
+
+from berkeley_traffic import sources
+
+
+def test_sha256_bytes_known_value():
+    # SHA-256 of the empty string is a published constant.
+    assert sources.sha256_bytes(b"") == (
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    )
+
+
+def test_gzip_is_deterministic_and_lossless():
+    data = b"a,b\n1,2\n"
+    first = sources.gzip_deterministic(data)
+    assert first == sources.gzip_deterministic(data)
+    assert gzip.decompress(first) == data
+
+
+def test_count_records_handles_quoted_newlines():
+    csv_source = sources.SOURCES["stops"]
+    data = b'id,note\n1,"line one\nline two"\n2,plain\n'
+    assert sources.count_records(csv_source, data) == 2
+
+
+def test_count_records_counts_geojson_features():
+    layer = sources.SOURCES["collisions"]
+    data = json.dumps({"type": "FeatureCollection", "features": [{}, {}, {}]}).encode()
+    assert sources.count_records(layer, data) == 3
+
+
+def _write_snapshot(tmp_path, content):
+    stored = sources.gzip_deterministic(content)
+    (tmp_path / "data" / "raw").mkdir(parents=True)
+    (tmp_path / "data" / "raw" / "x.csv.gz").write_bytes(stored)
+    return {
+        "sources": {
+            "x": {
+                "file": "data/raw/x.csv.gz",
+                "source_sha256": sources.sha256_bytes(content),
+                "stored_sha256": sources.sha256_bytes(stored),
+            }
+        }
+    }
+
+
+def test_verify_snapshots_accepts_matching_file(tmp_path):
+    manifest = _write_snapshot(tmp_path, b"a\n1\n")
+    assert sources.verify_snapshots(manifest, root=tmp_path) == {"x": True}
+
+
+def test_verify_snapshots_detects_changed_file(tmp_path):
+    manifest = _write_snapshot(tmp_path, b"a\n1\n")
+    path = tmp_path / "data" / "raw" / "x.csv.gz"
+    path.write_bytes(sources.gzip_deterministic(b"a\n2\n"))
+    assert sources.verify_snapshots(manifest, root=tmp_path) == {"x": False}
+
+
+def test_verify_snapshots_requires_file(tmp_path):
+    manifest = _write_snapshot(tmp_path, b"a\n1\n")
+    (tmp_path / "data" / "raw" / "x.csv.gz").unlink()
+    with pytest.raises(FileNotFoundError):
+        sources.verify_snapshots(manifest, root=tmp_path)
+
+
+def test_frozen_repository_snapshots_match_manifest():
+    """Integration check: the committed inputs are the registered inputs."""
+    results = sources.verify_snapshots()
+    assert set(results) == set(sources.SOURCES)
+    assert all(results.values())
+
+
+def test_load_snapshot_preserves_identifier_text():
+    stops = sources.load_snapshot("stops")
+    assert stops["LEA_Record_ID"].str.startswith("B").all()
+    assert stops["PersonNum"].dtype == object

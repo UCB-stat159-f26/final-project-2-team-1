@@ -1,0 +1,74 @@
+{
+  "portal": "https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search",
+  "sources": {
+    "calls": {
+      "download_url": "https://www.arcgis.com/sharing/rest/content/items/272dfb0d5c5144679368fb2f97422a35/data",
+      "file": "data/raw/calls_2019_current.csv.gz",
+      "kind": "csv_item",
+      "metadata": {
+        "access_information": "",
+        "created_utc": "2023-03-06T19:24:56+00:00",
+        "item_id": "272dfb0d5c5144679368fb2f97422a35",
+        "item_url": "https://www.arcgis.com/home/item.html?id=272dfb0d5c5144679368fb2f97422a35",
+        "license_info": "",
+        "modified_utc": "2026-12-06T14:10:18+00:00",
+        "owner": "gis_apiservice_pd",
+        "published_size_bytes": 58841554,
+        "title": "Berkeley PD Calls for Service (2019 - Current, CSV)",
+        "type": "CSV"
+      },
+      "records": 362868,
+      "retrieved_utc": "2026-12-07T01:53:16+00:00",
+      "server_reported_records": null,
+      "source_bytes": 58841554,
+      "source_sha256": "a7dc765a9fe346b35e93fd22b78aff137a628d96470151ed3cdeeb767af38a7c",
+      "stored_sha256": "7892c673440b77a02bf1a5a09a63459c9a77ea64acb35145aef1d0fb4a1a07cf"
+    },
+    "collisions": {
+      "download_url": "https://services7.arcgis.com/vIHhVXjE1ToSg0Fz/arcgis/rest/services/Collision_Data_(2011_to_Current)/FeatureServer/0/query",
+      "file": "data/raw/collisions_2011_current.geojson.gz",
+      "kind": "feature_layer",
+      "metadata": {
+        "access_information": "",
+        "created_utc": "2024-10-11T20:33:15+00:00",
+        "item_id": "fcb1720b81844fed9d2212ffe2f35c74",
+        "item_url": "https://www.arcgis.com/home/item.html?id=fcb1720b81844fed9d2212ffe2f35c74",
+        "license_info": "",
+        "modified_utc": "2024-10-11T21:04:28+00:00",
+        "owner": "gis_apiservice_pd",
+        "published_size_bytes": 0,
+        "title": "Collision Data (2011 to Current)",
+        "type": "Feature Service"
+      },
+      "records": 16639,
+      "retrieved_utc": "2026-12-07T01:53:12+00:00",
+      "server_reported_records": 16639,
+      "source_bytes": 9959366,
+      "source_sha256": "e4ebbf2dfcf36bc4252f632f036466a67a4870b098114d5e6093389e88a0af16",
+      "stored_sha256": "826ace7f814ec7740c34d92e2866b960457c5272cf44f8054637e3a24316bf5e"
+    },
+    "stops": {
+      "download_url": "https://www.arcgis.com/sharing/rest/content/items/078f7d987228453ca30cf7a99311d8de/data",
+      "file": "data/raw/stops_2024_current.csv.gz",
+      "kind": "csv_item",
+      "metadata": {
+        "access_information": "",
+        "created_utc": "2024-03-21T16:41:45+00:00",
+        "item_id": "078f7d987228453ca30cf7a99311d8de",
+        "item_url": "https://www.arcgis.com/home/item.html?id=078f7d987228453ca30cf7a99311d8de",
+        "license_info": "",
+        "modified_utc": "2026-05-28T10:47:32+00:00",
+        "owner": "gis_apiservice_pd",
+        "published_size_bytes": 3753120,
+        "title": "Berkeley PD Stop Data (2024 - Current)",
+        "type": "CSV"
+      },
+      "records": 10931,
+      "retrieved_utc": "2026-12-07T01:53:11+00:00",
+      "server_reported_records": null,
+      "source_bytes": 3753120,
+      "source_sha256": "52eecf738f2021dc2fd165903db691d48a6bac17b25dfa45b7a37e0ba95938b3",
+      "stored_sha256": "1e56a959a4d6a8dbba60fd6985c6284fcf838e81f88ebb0079ed99c44a9bd602"
+    }
+  }
+}
