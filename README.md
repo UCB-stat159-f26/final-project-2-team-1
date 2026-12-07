@@ -41,7 +41,7 @@ conda activate berkeley-traffic
 
 `make env` creates the `berkeley-traffic` environment from [environment.yml](environment.yml), or updates it if it already exists, then installs the local Python package in editable mode. If Conda is not on your PATH, use `make env CONDA=/absolute/path/to/conda`.
 
-The environment specification has not yet been validated through a real installation. Additional analysis and publishing dependencies will be documented as they are introduced.
+Environment creation and in-place updating have been verified with Miniforge (conda 26.9.4) on macOS arm64. The environment includes the geospatial libraries (GeoPandas, Shapely, pyproj) and Parquet support used for data preparation. Additional analysis and publishing dependencies will be documented as they are introduced.
 
 ## Execution and testing
 
