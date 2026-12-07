@@ -30,13 +30,13 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 - [ ] Missing reflection: all members supply authentic reflections.
 - [ ] Inconsistent comments: consistent docstrings, names, and assumption comments.
 - [ ] Large code blocks: short cells, narrative explanations, imported helpers.
-- [ ] Code/scripts confusion: one reusable package, separate analysis notebooks.
+- [x] Code/scripts confusion: one reusable package, separate analysis notebooks.
 - [ ] No editable report: one authoritative editable main report notebook.
 - [ ] Fragmented subreports: supporting analyses feed a unified narrative.
 - [ ] Missing names: every author appears in HTML and PDF.
 - [ ] Bullet-heavy report: report interpretation is written in paragraphs.
 - [ ] Vague/bulk commits: specific, coherent increments pushed during development.
-- [ ] Notebook checkpoints: ignore rules plus a tracked-file audit.
+- [x] Notebook checkpoints: ignore rules plus a tracked-file audit.
 - [ ] No branches: focused branches and PRs preserving meaningful commits.
 
 The PDF is an additional deliverable addressing prior feedback; the current assignment explicitly requires the website and main notebook. A proposal already completed by the team is not repeated here.

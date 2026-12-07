@@ -1,0 +1,25 @@
+# Notebook and Python transient files
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local environments and configuration
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Build artifacts; selected reproducible figures/tables live in outputs/
+build/
+dist/
+_site/
+.quarto/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
