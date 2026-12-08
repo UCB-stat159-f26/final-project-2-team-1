@@ -100,3 +100,28 @@ def prepare_call_events(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
     events['call_type'] = events.event_id.map(labels['Call Type'])
     events['public_noncollision'] = pd.Series(pd.NA, index=events.index, dtype='boolean')
     return events, audit
+
+
+def prepare_all_events():
+    """Verify frozen sources and write standardized event tables and audits.
+
+    Returns an audit DataFrame; raises on any snapshot mismatch. Outputs are
+    deterministic parquet tables in data/processed and a CSV partition audit.
+    """
+    from berkeley_traffic.sources import REPO_ROOT, load_snapshot, verify_snapshots
+    checks=verify_snapshots()
+    if set(checks)!={'stops','collisions','calls'} or not all(checks.values()):
+        raise ValueError('Required raw snapshot checksums do not match')
+    dest=REPO_ROOT/'data/processed';dest.mkdir(parents=True,exist_ok=True)
+    audits=[]
+    for source,prepare in [('stops',prepare_stop_events),('collisions',prepare_collision_events),('calls',prepare_call_events)]:
+        events,audit=prepare(load_snapshot(source))
+        events.sort_values(['timestamp','event_id']).to_parquet(dest/f'{source}_events.parquet',index=False)
+        audits.append(audit)
+    audit=pd.concat(audits,ignore_index=True)
+    audit.to_csv(REPO_ROOT/'outputs/audits/event_preparation.csv',index=False)
+    return audit
+
+
+if __name__=='__main__':
+    print(prepare_all_events().to_string(index=False))

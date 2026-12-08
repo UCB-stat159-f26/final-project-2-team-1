@@ -1,0 +1,13 @@
+source,reason,records
+stops,retained,5998
+stops,not_vehicular_stop,2904
+stops,outside_study_window,1574
+stops,reported_outside_berkeley,325
+stops,additional_record_same_event,130
+collisions,outside_study_window,14877
+collisions,retained,1661
+collisions,invalid_time,101
+calls,outside_study_window,241524
+calls,retained,120428
+calls,reported_outside_berkeley,834
+calls,invalid_time,82
