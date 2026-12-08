@@ -1,0 +1,27 @@
+{
+  "sha256": {
+    "data/raw/manifest.json": "4babbb27c5450ad6e1d32565e95a643404b324a27b738dd952aa26ce543dedfc",
+    "data/reference/manifest.json": "5a7942d767377975e6eb6377089a92b0aac4f20bd80fdb4de824fab96d1b8640",
+    "data/processed/calls_events.parquet": "702bede9e8f4eff8a4cf3feea336579a174f0f046d55d4641196aec0b3163775",
+    "data/processed/calls_spatial.parquet": "ce79bc8540a3d705fdc76b3201320e6bb150dbb1baf107321b8bcecf3d6b4e8a",
+    "data/processed/collisions_events.parquet": "4787c78bcc92f6971c22b27f0e21aa9fe0383cfa5c8fd51e2aee320ec3961d25",
+    "data/processed/collisions_spatial.parquet": "54367fc7ca28e21ea90c48602e564a6d9e0a68849e592caa80bc46844debe202",
+    "data/processed/location_cache.parquet": "78139833ef47ccc0ceb03eb826f18000e07476125f53fe51e9611d8b080a2b21",
+    "data/processed/stops_events.parquet": "e68782bc96bf66c89a6e823c4b397665d7b39e18e20077967361dd24ae42cffc",
+    "data/processed/stops_spatial.parquet": "4bb6cab111433ccdee0392edaf06bff06483d800e11ad8e9ccff9ed4d656ffff",
+    "data/processed/tract_month_panel.parquet": "a79907561888b4fcec7135e9addd07a6baf9e094fb1c69e7f7ea038058c640ca",
+    "data/processed/tract_month_panel_strict.parquet": "a97e327f3c7022b895f6e5e5e1bbf8adbda64c185abf00726a661f43cea8a3cf",
+    "data/processed/study_tracts.geojson": "453d99ec320c0749f2d4f90d5523063fbc6987a432a566a7fde0d76fed48427b",
+    "src/berkeley_traffic/__init__.py": "e8945b4ee37c36ecfa992c9436d57a15469e097e3e0485526ac1d352ede747d7",
+    "src/berkeley_traffic/coverage.py": "9ba6f25cd3a80bd9454cceb9eb4645fbe6258d799b6c0bf31e53a1f9df5b0725",
+    "src/berkeley_traffic/events.py": "517d3a0518f47b070a0e724500500a79d38a142c0db3f5672c090874cd06ba27",
+    "src/berkeley_traffic/geography.py": "7d991b1802eb913122f038040b1d376d1637a86b41725e016351f74068a1d509",
+    "src/berkeley_traffic/panel.py": "8b011370e8570827b5f520099a2510f6916e273ddcf2d1202b647b0c42599fb7",
+    "src/berkeley_traffic/references.py": "e445c4746dcaef046c78da03d2eee64249d54391be42e326ba93aa2d00a2415d",
+    "src/berkeley_traffic/sources.py": "b864aef7424e37aac5cae7810c827fac01b8830e09fa9ad99789e9daa246c569"
+  },
+  "study_start": "2024-01",
+  "study_end": "2025-12",
+  "coverage_basis": "snapshot_activity_assumption",
+  "geography": "2020 tracts with >=50% area within Berkeley"
+}
