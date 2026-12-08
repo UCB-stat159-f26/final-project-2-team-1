@@ -1,0 +1,31 @@
+{
+  "verified_date": "2026-12-08",
+  "timezone": "America/Los_Angeles",
+  "implementation_commit": "d8fdc15",
+  "platform": "macOS arm64",
+  "python": "3.12.8",
+  "conda": "26.9.4",
+  "environment_create": "passed",
+  "environment_update": "passed",
+  "clean_checkout": {
+    "tests_before": 38,
+    "tests_after": 38,
+    "data_build": "passed",
+    "notebooks_executed": 2,
+    "tracked_diff_after_reproduction": "empty"
+  },
+  "sample": {
+    "tracts": 34,
+    "months": 24,
+    "panel_rows": 816,
+    "stops": 5965,
+    "collisions": 1647,
+    "calls": 98253
+  },
+  "limitations": [
+    "Reporting completeness unknown; explicit snapshot-activity assumption",
+    "Calls spatial assignment 80.4\u201382.9% by month; nonrandom loss",
+    "Public non-collision subset unverified; nullable column remains unknown",
+    "Personal reflections and final report/publication are not completed here"
+  ]
+}

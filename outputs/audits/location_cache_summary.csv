@@ -1,0 +1,6 @@
+match_status,method,locations
+ambiguous_intersection,none,40
+ambiguous_tract,none,202
+matched,hundred_block_segment,2341
+matched,intersection,2206
+unmatched,none,1092

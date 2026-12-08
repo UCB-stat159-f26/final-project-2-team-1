@@ -19,7 +19,7 @@ Names belong on the final report, PDF, website, and About notebook. Work ownersh
 
 ## Data and observation unit
 
-Use BPD Stop Data, Collision Data, and Calls for Service. The primary period is January 2024 through December 2025, conditional on a coverage audit. Use fixed 2020 Census tracts intersecting Berkeley as explicitly labeled neighborhood proxies; retain only events within the city boundary. A panel row represents one tract in one calendar month.
+Use BPD Stop Data, Collision Data, and Calls for Service. The primary period is January 2024 through December 2025, conditional on a coverage audit. Use fixed 2020 Census tracts as explicitly labeled neighborhood proxies; retain only events within the city boundary. The implemented geographic rule includes tracts with at least 50% of their area inside Berkeley, clips them to the city, and audits excluded adjacent-city fragments (see geographic-method.md). A panel row represents one tract in one calendar month.
 
 Count vehicular stop events, not people: reconcile person records using the agency stop identifier and audit disagreements. Establish collision row semantics before counting. Count calls by incident identifier. Missing reporting must remain missing rather than becoming zero.
 
@@ -33,7 +33,7 @@ Planning inspection identified these official ArcGIS items; implementation must 
 
 Source portal: https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search
 
-The calls CSV inspected during planning covered 2024–2025; its similarly named service table ended in 2023. Use the CSV and validate its dates rather than relying on the title. These observations are planning notes, not a completed data audit. No source snapshots have been committed yet.
+The calls CSV inspected during planning covered 2024–2025; its similarly named service table ended in 2023. Use the CSV and validate its dates rather than relying on the title. These observations are planning notes, not a completed data audit. The raw snapshots are now committed with checksums in data/raw/manifest.json.
 
 ## Geographic preparation
 

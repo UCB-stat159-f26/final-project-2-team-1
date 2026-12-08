@@ -21,7 +21,12 @@ Each subsection uses a focused branch and reviewable PR. Commit one coherent cha
 2. Establish one Python package and clear data/notebook/test/output locations; ignore checkpoints and transient files.
 3. Add a pinned foundation environment, environment create/update automation, and honest initial build commands; verify available commands before pushing.
 
-Subsection 1 is implemented and merged. Later subsections remain planned, not completed. The team is preparing a sequential four-person handoff: Suvan → Ted → James → Yiwei. The master handoff prompt defines each owner’s scope; it does not mean later work has already been performed.
+Subsections 1–4 are implemented, including source snapshots, event cleaning,
+geographic preparation, the monthly panel, and data notebooks 01–02. The
+remaining preparation work was completed on `feat/complete-data-preparation`
+after Ted's source-snapshot PR. See `docs/handoffs/02-ted.md` for verified artifacts
+and explicit limitations. Statistical analysis, final reporting/publication,
+and personal reflections remain later work.
 
 ## Verification across later subsections
 

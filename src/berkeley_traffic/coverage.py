@@ -1,21 +1,10 @@
-"""Schema checks and monthly reporting-coverage validation for the sources.
+"""Screen frozen snapshots for apparent gaps, without asserting completeness.
 
-A month with no records can mean either that nothing happened or that the
-source did not report that month. This module decides, per source and month,
-whether reporting is *covered* so that later steps can write true zeros only
-for covered months and leave uncovered months missing.
-
-Coverage rule (applied citywide, before any geographic filtering):
-
-1. **Within span** — the source has a record dated on or before the first day
-   of the month and one on or after its last day. A month at the edge of a
-   source's range is only partially reported and is not covered.
-2. **Not anomalously low** — the month's record count is at least
-   ``min_share`` (default 0.5) of the median monthly count over the study
-   window. A sudden collapse in volume is treated as a reporting gap rather
-   than a real decline until it is explained.
-
-A month is covered only when both checks pass.
+Observed dates and counts cannot establish that BPD reported every event.
+``screen_pass`` means the month lies inside the observed span, exceeds the
+volume screen, and has no run of more than seven days without observations.
+``reporting_complete`` remains unknown pending independent source evidence.
+These are review flags; genuine declines must not be relabeled reporting gaps.
 """
 
 from __future__ import annotations
@@ -112,7 +101,7 @@ def assess_monthly_coverage(
     end: str = STUDY_END,
     min_share: float = 0.5,
 ) -> pd.DataFrame:
-    """Flag which calendar months a source reports completely.
+    """Screen monthly record patterns for apparent gaps.
 
     Parameters
     ----------
@@ -123,21 +112,23 @@ def assess_monthly_coverage(
         First and last study months, ``YYYY-MM``, inclusive.
     min_share : float, optional
         Minimum ratio of a month's records to the window's median monthly
-        count for the month to be considered fully reported.
+        count for the month to pass the volume screen.
 
     Returns
     -------
     pandas.DataFrame
         One row per study month with columns ``month`` (``YYYY-MM``),
         ``records`` (int; 0 when no records), ``share_of_median`` (float),
-        ``within_span`` (bool), ``covered`` (bool) and ``reason`` (empty when
-        covered; otherwise why not).
+        ``within_span`` (bool), ``screen_pass`` (bool), ``max_empty_days``
+        (int), ``reporting_complete`` (unknown), and a screening reason.
 
     Raises
     ------
     ValueError
         If ``times`` has no valid timestamps or ``start`` is after ``end``.
     """
+    if not 0 < min_share <= 1:
+        raise ValueError("min_share must be in (0, 1].")
     valid = times.dropna()
     if valid.empty:
         raise ValueError("No valid timestamps; coverage cannot be assessed.")
@@ -148,11 +139,19 @@ def assess_monthly_coverage(
     median = float(counts.median())
     first_day, last_day = valid.min().normalize(), valid.max().normalize()
 
+    observed = set(valid.dt.normalize())
     rows = []
     for month, records in counts.items():
         within = first_day <= month.start_time.normalize() and last_day >= month.end_time.normalize()
         share = records / median if median > 0 else 0.0
+        days = pd.date_range(month.start_time.normalize(), month.end_time.normalize())
+        longest = current = 0
+        for day in days:
+            current = 0 if day in observed else current + 1
+            longest = max(longest, current)
         reasons = []
+        if longest > 7:
+            reasons.append("more than 7 consecutive days without records; review required")
         if not within:
             reasons.append("outside or at edge of source date span")
         if share < min_share:
@@ -163,7 +162,9 @@ def assess_monthly_coverage(
                 "records": int(records),
                 "share_of_median": round(share, 3),
                 "within_span": bool(within),
-                "covered": not reasons,
+                "screen_pass": not reasons,
+                "max_empty_days": longest,
+                "reporting_complete": "unknown",
                 "reason": "; ".join(reasons),
             }
         )
@@ -205,7 +206,7 @@ def main() -> int:
     COVERAGE_AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     audit.to_csv(COVERAGE_AUDIT_PATH, index=False)
     summary = audit.groupby("source").agg(
-        covered_months=("covered", "sum"),
+        screen_pass_months=("screen_pass", "sum"),
         months=("month", "size"),
         min_records=("records", "min"),
         first=("source_first_date", "first"),

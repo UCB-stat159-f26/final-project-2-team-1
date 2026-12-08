@@ -6,31 +6,54 @@
 
 ## Research question
 
-Does the relationship between traffic stops and collisions differ when comparing neighborhoods versus examining changes within the same neighborhood over time?
+Does the relationship between traffic stops and collisions differ when comparing
+neighborhoods versus examining changes within the same neighborhood over time?
 
-Areas with more recorded traffic stops may also have more collisions because of differences in traffic volume, road networks, or activity. That comparison does not necessarily describe what happens when the number of stops changes within the same area. This project will distinguish these between-area and within-area associations using Berkeley Police Department records.
+Areas with more recorded traffic stops may also have more collisions because of
+differences in traffic volume, road networks, or activity. That comparison need
+not describe what happens when stops change within the same area. This project
+will distinguish between-area and within-area associations using Berkeley Police
+Department records. It does not establish causal effects of enforcement.
 
-The planned analysis covers January 2024 through December 2025, subject to verification of reporting coverage. Fixed 2020 Census tracts will serve as neighborhood proxies. The analysis will describe associations rather than establish whether traffic stops cause or prevent collisions.
+## Data and study sample
 
-## Data and methods
+The analysis uses frozen [BPD Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search)
+Stop Data, Collision Data, and Calls for Service. The study period is January 2024
+through December 2025. Fixed 2020 Census tracts serve as neighborhood proxies;
+they are not named neighborhoods. Source definitions, retrieval dates, and hashes
+are in [the source documentation](data/raw/README.md).
 
-The project will use three datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search):
+The prepared panel contains **34 tracts × 24 months = 816 rows**. It counts unique
+vehicular stop events, collision layer records, and unique service-call incidents.
+The geographic sample includes tracts with a majority of their area inside
+Berkeley, clipped to the city boundary.
 
-| Dataset | Intended use |
-| --- | --- |
-| Stop Data | Count recorded vehicular stop events by area and month |
-| Collision Data | Count recorded collisions over the same areas and months |
-| Calls for Service | Describe service demand and examine how adjustment for it changes the stop–collision association |
+| Source | Prepared study events | Assigned to study tracts |
+| --- | ---: | ---: |
+| Vehicular stops | 5,998 | 5,965 |
+| Collisions | 1,661 | 1,647 |
+| Calls for Service | 120,428 | 98,253 |
 
-The analysis will compare area-level averages with changes within areas over time, accounting for shared calendar-month patterns. Data preparation will distinguish stop events from person-level records, document geographic exclusions, and preserve the distinction between missing reporting and zero recorded events. Source snapshots, data dictionaries, and provenance will accompany the analysis.
+These are counts of geographically matched recorded events. Source completeness
+is unknown; passing the reporting screen supports an explicit snapshot-activity
+assumption, not a claim that every event was recorded. Ambiguous block addresses
+and missing locations are excluded. Call assignment rates range from 80.4% to
+82.9% across study months, and missingness is not random. A second panel excludes
+locations whose uncertainty reaches a tract boundary. The
+[data contract](docs/data-contract.md) and [geographic method](docs/geographic-method.md)
+explain eligibility, exclusions, and interpretation limits.
 
 ## Project status
 
-The repository currently contains the project structure, Python package scaffold, environment specification, and initial build commands. Data preparation, analysis notebooks, statistical results, the report, and publication are still in development. No research findings are available yet.
+Data preparation, geographic assignment, monthly panels, and the first two
+executable notebooks are complete. Statistical models, the main narrative report,
+author reflections, website, PDF, and Binder deployment remain in development.
+The event counts above describe the analysis sample; they are not findings about
+the stop–collision relationship.
 
 ## Installation
 
-Install Git, Make, and Conda before running these commands:
+Prerequisites are Git, Make, and Conda (for example, Miniforge).
 
 ```sh
 git clone https://github.com/UCB-stat159-f26/final-project-2-team-1.git
@@ -39,38 +62,69 @@ make env
 conda activate berkeley-traffic
 ```
 
-`make env` creates the `berkeley-traffic` environment from [environment.yml](environment.yml), or updates it if it already exists, then installs the local Python package in editable mode. If Conda is not on your PATH, use `make env CONDA=/absolute/path/to/conda`.
+`make env` creates the environment from [environment.yml](environment.yml), or
+updates it if it already exists, then installs the package in editable mode.
+Set `CONDA=/absolute/path/to/conda` on Make commands if Conda is not on PATH.
+Creation and updating were verified on macOS arm64 with Python 3.12.8 and
+Miniforge Conda 26.9.4. Other platforms have not yet been verified.
 
-Environment creation and in-place updating have been verified with Miniforge (conda 26.9.4) on macOS arm64. The environment includes the geospatial libraries (GeoPandas, Shapely, pyproj) and Parquet support used for data preparation. Additional analysis and publishing dependencies will be documented as they are introduced.
+## Reproduction and tests
 
-## Execution and testing
+Run from the repository root:
 
-Run commands from the repository root:
+```sh
+make check
+make test
+make data
+make all
+```
 
-| Command | Purpose and current availability |
+| Command | Behavior |
 | --- | --- |
-| `make help` | List available commands |
-| `make env` | Create or update the environment and install the package |
-| `make check` | Check package import and Git whitespace; requires the environment |
-| `make test` | Run pytest; no analysis tests have been added yet, so it currently exits with no tests collected |
-| `make all` | Intended entry point for full reproduction; currently exits with an explanatory error because the notebooks are not yet implemented |
-| `jupyter lab` | Open JupyterLab after activating the environment |
+| `make check` | Check package import and Git whitespace |
+| `make test` | Run source, coverage, event, geographic, and panel tests |
+| `make data` | Verify frozen inputs and rebuild event tables, location cache, audits, and both panels offline |
+| `make all` | Execute every implemented numbered notebook in order, each in a fresh kernel |
+| `make data-verify` | Verify all three raw snapshot checksums |
+| `make references-verify` | Verify geographic snapshot and metadata checksums |
+| `make data-refresh` | Explicitly replace BPD snapshots using the network |
+| `make references-refresh` | Explicitly replace geographic references using the network |
 
-Full analysis execution, website/PDF generation, and Binder instructions will be added when those workflows are implemented and verified.
+Normal reproduction does not download new data. Refresh commands change analysis
+inputs and require rebuilding and reviewing downstream audits. The data build and
+two-notebook execution each take roughly a minute after installation on the
+verified machine; environment installation depends on download speed.
+
+Editable notebooks are [01_data_audit.ipynb](notebooks/01_data_audit.ipynb) and
+[02_geographic_panel.ipynb](notebooks/02_geographic_panel.ipynb). `make all` saves
+executed copies in `build/executed/`, leaving sources unchanged. In JupyterLab,
+run notebook 01 before 02. Neither requires variables from a previous kernel.
+Later numbered notebooks will be included automatically when added.
+
+The modeling input is `data/processed/tract_month_panel.parquet`; a CSV companion
+and `tract_month_panel_strict.parquet` are also provided. Reconciliation and
+exclusion reports are in `outputs/audits/`. The artifact manifest records hashes
+of frozen input manifests, implementation modules, and processed outputs.
+
+If checksum verification fails, restore the committed input rather than silently
+refreshing it. If notebook 02 is run before preparation, run `make data` or execute
+notebook 01 first. Use the installed project environment to avoid missing imports.
 
 ## Repository structure
 
 | Location | Purpose |
 | --- | --- |
-| `src/berkeley_traffic/` | Reusable Python analysis functions; currently a package scaffold |
-| `notebooks/` | Analysis notebooks, the main report, and author contributions/reflections |
+| `src/berkeley_traffic/` | Documented, reusable preparation and execution functions |
+| `notebooks/` | Data analysis notebooks; report and About notebooks will follow |
 | `tests/` | Unit and integration tests |
-| `data/raw/` | Frozen source datasets |
-| `data/reference/` | Geographic boundaries and reference inputs |
-| `data/processed/` | Cleaned data and the monthly analysis panel |
-| `outputs/audits/` | Data-quality and exclusion summaries |
-| `outputs/figures/` | Figures used in the analysis and report |
-| `outputs/tables/` | Summary statistics and model results |
-| `docs/` | Supporting project documentation |
+| `data/raw/` | Frozen BPD source datasets and provenance |
+| `data/reference/` | Frozen geographic references and metadata |
+| `data/processed/` | Prepared events, cached matches, spatial tables, and monthly panels |
+| `outputs/audits/` | Coverage, exclusions, geographic quality, and count reconciliation |
+| `outputs/figures/`, `outputs/tables/` | Reserved for statistical analysis outputs |
+| `docs/` | Data contracts, methods, and supporting project documentation |
 
-The data, test, notebook, and analysis-output directories are reserved for work still in development. Notebook checkpoints, local environments, caches, and temporary builds are excluded from version control.
+Notebook checkpoints, environments, caches, and temporary builds are ignored.
+Publication instructions and licenses for original code/content will be completed
+with the final report; source-publisher attribution and available terms are
+preserved in the raw/reference documentation.
