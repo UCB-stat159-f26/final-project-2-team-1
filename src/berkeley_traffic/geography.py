@@ -13,7 +13,7 @@ import geopandas as gpd
 from shapely.geometry import Point
 from shapely.ops import unary_union
 
-METRIC_CRS = 26910  # NAD83 / UTM zone 10N, metres
+METRIC_CRS = 32610  # WGS84 / UTM zone 10N; avoids optional NAD83 datum grids
 SUFFIXES = {
     "STREET": "ST",
     "AVENUE": "AVE",
@@ -192,9 +192,9 @@ def build_location_cache(locations, streets, intersections, tracts, city):
         row.update(
             match_status="matched",
             method=method,
-            longitude=point_ll.x,
-            latitude=point_ll.y,
-            uncertainty_m=radius,
+            longitude=round(point_ll.x, 8),
+            latitude=round(point_ll.y, 8),
+            uncertainty_m=round(radius, 6),
         )
         rows.append(row)
     return pd.DataFrame(rows)
@@ -285,7 +285,10 @@ def build_geographic_artifacts():
     city = load_reference("city")
     all_tracts = load_reference("tracts2020")
     tracts = study_tracts(all_tracts, city)
-    tracts.to_crs(4326).to_file(dest / "study_tracts.geojson", driver="GeoJSON")
+    from shapely import set_precision
+    published_tracts = tracts.to_crs(4326)
+    published_tracts.geometry = published_tracts.geometry.map(lambda g: set_precision(g, 1e-9))
+    published_tracts.to_file(dest / "study_tracts.geojson", driver="GeoJSON")
     metric = all_tracts.to_crs(METRIC_CRS)
     fraction = (
         metric.intersection(city.to_crs(METRIC_CRS).geometry.union_all()).area
@@ -294,7 +297,7 @@ def build_geographic_artifacts():
     inclusion = pd.DataFrame(
         {
             "tract_id": all_tracts.GEOID,
-            "city_area_fraction": fraction,
+            "city_area_fraction": fraction.clip(0, 1).round(9),
             "included": fraction.ge(0.5),
         }
     )

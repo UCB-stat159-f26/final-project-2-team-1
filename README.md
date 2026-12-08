@@ -32,13 +32,13 @@ Berkeley, clipped to the city boundary.
 | --- | ---: | ---: |
 | Vehicular stops | 5,998 | 5,965 |
 | Collisions | 1,661 | 1,647 |
-| Calls for Service | 120,428 | 98,315 |
+| Calls for Service | 120,428 | 98,253 |
 
 These are counts of geographically matched recorded events. Source completeness
 is unknown; passing the reporting screen supports an explicit snapshot-activity
 assumption, not a claim that every event was recorded. Ambiguous block addresses
-and missing locations are excluded. Call assignment rates range from 80.5% to
-83.0% across study months, and missingness is not random. A second panel excludes
+and missing locations are excluded. Call assignment rates range from 80.4% to
+82.9% across study months, and missingness is not random. A second panel excludes
 locations whose uncertainty reaches a tract boundary. The
 [data contract](docs/data-contract.md) and [geographic method](docs/geographic-method.md)
 explain eligibility, exclusions, and interpretation limits.

@@ -42,7 +42,7 @@ intersection slivers are frozen in the processed file and inclusion audit.
 | --- | ---: | ---: | --- |
 | Stops | 5,998 | 5,965 | 98.8–100.0% |
 | Collisions | 1,661 | 1,647 | 96.8–100.0% |
-| Calls | 120,428 | 98,315 | 80.5–83.0% |
+| Calls | 120,428 | 98,253 | 80.4–82.9% |
 
 Assignment loss is nonrandom. Ambiguous call blocks along tract borders are
 excluded rather than arbitrarily allocated. Nominal point assignments with

@@ -41,3 +41,5 @@ flags must be reported by source and month. The calls adjustment is therefore
 service demand among matched records; it is not a validated citywide demand or
 traffic-volume measure. Interpret discrepancies between the primary and strict
 panels as sensitivity to spatial measurement and sample selection.
+
+Distance calculations use WGS84 / UTM zone 10N (EPSG:32610) to avoid machine-dependent optional NAD83 datum grids. Cached geographic coordinates are serialized to eight decimal places and published tract geometry to a 1e-9 degree grid; this stabilizes file bytes and does not imply that the source is accurate to that precision. Area fractions are clipped to [0,1] and reported to nine decimal places.
