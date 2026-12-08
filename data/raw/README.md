@@ -20,7 +20,7 @@ Verify the files with `make data-verify`. Replace them with fresh downloads only
 
 ## Reporting coverage
 
-`python -m berkeley_traffic.coverage` checks each source's schema and writes [`outputs/audits/source_monthly_coverage.csv`](../../outputs/audits/source_monthly_coverage.csv). A month counts as covered only if the source's records span the whole month and its count is at least half the median month in January 2024–December 2025 (rule documented in `src/berkeley_traffic/coverage.py`). In this snapshot all 24 study months pass for all three sources:
+`python -m berkeley_traffic.coverage` checks each source's schema and writes [`outputs/audits/source_monthly_coverage.csv`](../../outputs/audits/source_monthly_coverage.csv). A month passes the preliminary screen if the observed span includes it, its count is at least half the study-window median, and it has no run longer than seven days without observations. This detects possible gaps, not complete reporting: genuine low activity can also fail a screen. `reporting_complete` remains `unknown` without independent evidence. Downstream eligibility must state its snapshot-coverage assumption explicitly. All 24 study months pass the screening rule in this snapshot.
 
 | Source | Valid event dates in file | Study-month records (min) | Records without a valid date |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Verify the files with `make data-verify`. Replace them with fresh downloads only
 | Collisions | 2007-12-03 to 2026-11-01 | 51 | 101 (date and time both empty) |
 | Calls | 2021-01-01 to 2026-12-05 | 4,515 | 82 (all 2021 incident numbers) |
 
-Despite its title, the calls CSV begins in 2021, not 2019; this does not affect the study window. The study window is therefore kept as planned.
+Despite its title, the calls CSV begins in 2021, not 2019; this does not affect the study window. The study window is retained provisionally for analysis of recorded events, subject to geographic and event-quality audits.
 
 ## Item selection
 

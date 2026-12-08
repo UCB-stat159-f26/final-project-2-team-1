@@ -41,14 +41,14 @@ def test_missing_month_is_not_covered_and_not_hidden():
     times = pd.concat([_daily("2024-01-01", "2024-01-31"), _daily("2024-03-01", "2024-03-31")])
     table = coverage.assess_monthly_coverage(times, "2024-01", "2024-03").set_index("month")
     assert table.loc["2024-02", "records"] == 0
-    assert not table.loc["2024-02", "covered"]
-    assert table.loc[["2024-01", "2024-03"], "covered"].all()
+    assert not table.loc["2024-02", "screen_pass"]
+    assert table.loc[["2024-01", "2024-03"], "screen_pass"].all()
 
 
 def test_partial_edge_months_are_not_covered():
     times = _daily("2024-01-15", "2024-03-10")
     table = coverage.assess_monthly_coverage(times, "2024-01", "2024-03").set_index("month")
-    assert table["covered"].tolist() == [False, True, False]
+    assert table["screen_pass"].tolist() == [False, True, False]
     assert (table.loc[["2024-01", "2024-03"], "reason"].str.contains("span")).all()
 
 
@@ -56,7 +56,7 @@ def test_months_beyond_source_range_are_not_covered():
     times = _daily("2024-01-01", "2024-02-29")
     table = coverage.assess_monthly_coverage(times, "2024-01", "2024-04").set_index("month")
     assert not table.loc["2024-04", "within_span"]
-    assert not table.loc["2024-04", "covered"]
+    assert not table.loc["2024-04", "screen_pass"]
 
 
 def test_low_volume_month_is_flagged():
@@ -64,7 +64,7 @@ def test_low_volume_month_is_flagged():
     sparse = full[~((full.dt.month == 2) & (full.dt.day > 5))]
     table = coverage.assess_monthly_coverage(sparse.reset_index(drop=True), "2024-01", "2024-03").set_index("month")
     assert table.loc["2024-02", "within_span"]
-    assert not table.loc["2024-02", "covered"]
+    assert not table.loc["2024-02", "screen_pass"]
     assert "median" in table.loc["2024-02", "reason"]
 
 
@@ -78,4 +78,20 @@ def test_frozen_sources_cover_study_window():
     audit = coverage.build_coverage_audit()
     assert set(audit["source"]) == {"stops", "collisions", "calls"}
     assert len(audit) == 3 * 24
-    assert audit["covered"].all()
+    assert audit["screen_pass"].all()
+
+
+def test_high_count_month_with_missing_second_half_is_flagged():
+    times = _daily("2023-12-01", "2024-04-01")
+    times = times[~((times.dt.month == 2) & (times.dt.day > 16))]
+    row = coverage.assess_monthly_coverage(times, "2024-01", "2024-03").iloc[1]
+    assert row["share_of_median"] > 0.5
+    assert not row["screen_pass"]
+    assert row["reporting_complete"] == "unknown"
+    assert row["max_empty_days"] == 13
+
+
+def test_passing_screen_never_asserts_reporting_completeness():
+    table = coverage.assess_monthly_coverage(_daily("2024-01-01", "2024-03-31"), "2024-01", "2024-03")
+    assert table["screen_pass"].all()
+    assert table["reporting_complete"].eq("unknown").all()
