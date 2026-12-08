@@ -1,7 +1,10 @@
 # Data layout
 
-- `raw/`: frozen official BPD snapshots; preserve received content.
-- `reference/`: fixed city/tract boundaries and geographic reference data.
-- `processed/`: reproducible event summaries and tract-month panel.
+- `raw/`: three frozen BPD datasets, source manifest, hashes, and field dictionary.
+- `reference/`: fixed Census2020 and frozen city geographic layers with provenance.
+- `processed/`: event tables, location cache, spatial assignments, and primary/strict panels.
 
-Subsection 2 will add source manifests, retrieval timestamps, checksums, field dictionaries, and verified source terms. No datasets are included yet. Do not interpret an empty directory as zero events. Normal reproduction will use frozen inputs; refreshing a source is an explicit operation.
+Run `make data` to rebuild offline; no manual download or geocoding is necessary.
+Use `make data-refresh` or `make references-refresh` only for an explicit input
+revision, then regenerate and review audits. The authoritative modeling input and
+coverage assumptions are documented in `docs/data-contract.md`.
