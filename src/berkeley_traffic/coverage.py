@@ -139,12 +139,12 @@ def assess_monthly_coverage(
     median = float(counts.median())
     first_day, last_day = valid.min().normalize(), valid.max().normalize()
 
+    observed = set(valid.dt.normalize())
     rows = []
     for month, records in counts.items():
         within = first_day <= month.start_time.normalize() and last_day >= month.end_time.normalize()
         share = records / median if median > 0 else 0.0
         days = pd.date_range(month.start_time.normalize(), month.end_time.normalize())
-        observed = set(valid.dt.normalize())
         longest = current = 0
         for day in days:
             current = 0 if day in observed else current + 1

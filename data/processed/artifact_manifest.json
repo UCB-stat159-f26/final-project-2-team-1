@@ -13,7 +13,7 @@
     "data/processed/tract_month_panel_strict.parquet": "7bbed14ff6b7a8b1262f9a2662d2fcf82ba855bf061b4d81d58ac9076d0d7ac7",
     "data/processed/study_tracts.geojson": "8189f62754af81d483e50c44e886ba1cf3a2ca27bb8564c7b67a9c0829085569",
     "src/berkeley_traffic/__init__.py": "e8945b4ee37c36ecfa992c9436d57a15469e097e3e0485526ac1d352ede747d7",
-    "src/berkeley_traffic/build.py": "420b79e2aa87627b51ee1624eef64102c32454f44d1affb1baaf453d146fa505",
+    "src/berkeley_traffic/build.py": "d411a079f10c1b58b7960c9c2514e980ea810a60c65540e7616fac4a73c3f107",
     "src/berkeley_traffic/coverage.py": "05c9ddaea69e7b1b077c04f5b06cc7f733982f947f3ce826b0a0671d1c956793",
     "src/berkeley_traffic/events.py": "cb971bd1e1c02838c2003c4003af369ac60f7ffbe6eeee8672bdc7f739b462ca",
     "src/berkeley_traffic/geography.py": "f67957ffc26329428e7fbf8c211424297490c1253f9e26101fcbcc041e2cb56b",
