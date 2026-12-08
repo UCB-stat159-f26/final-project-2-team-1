@@ -1,0 +1,50 @@
+{
+  "city": {
+    "url": "https://services1.arcgis.com/IYiCpZoSIq9lAxi8/arcgis/rest/services/City_of_Berkeley_Boundary/FeatureServer/0",
+    "where": "1=1",
+    "fields": "*",
+    "file": "city.geojson.gz",
+    "records": 1,
+    "retrieved_utc": "2026-12-08T20:16:55.015762+00:00",
+    "stored_sha256": "ead44da0eb452f4d9b3f0ca249f7eefc94872418a409873b8affa7af8b250e50",
+    "content_sha256": "c06aa900f6625e9072762bfa9f772deae656de9bb1422a72438b24fe6460c04e",
+    "metadata_file": "city-metadata.json",
+    "metadata_sha256": "bff942ea969c7235810d91feb8c4b1709da421190ad675a16b598a0482c636d4"
+  },
+  "streets": {
+    "url": "https://services1.arcgis.com/IYiCpZoSIq9lAxi8/arcgis/rest/services/Street_Centerline/FeatureServer/0",
+    "where": "1=1",
+    "fields": "OBJECTID,FULLNAME,F_ADDR,T_ADDR,F_ADDL,T_ADDL,block_addr",
+    "file": "streets.geojson.gz",
+    "records": 3831,
+    "retrieved_utc": "2026-12-08T20:17:08.472728+00:00",
+    "stored_sha256": "7eb5a05a7521758ab11798a93321dca826552c0202edf99dea15ab9dfb3952a4",
+    "content_sha256": "9f51dc321f6b1aeb674f44c44ad3d66a5d4fc9d78242a3049b094e9394e8da29",
+    "metadata_file": "streets-metadata.json",
+    "metadata_sha256": "72764d431da804e95ba406ac5974ced5ed0cd5bb1dda6795c3f1c173e495627b"
+  },
+  "intersections": {
+    "url": "https://services1.arcgis.com/IYiCpZoSIq9lAxi8/arcgis/rest/services/StreetIntersection/FeatureServer/0",
+    "where": "1=1",
+    "fields": "FID,STREETS,STREET1O8,STREET2O8,STREET3O8,STREET4O8,STREET5O8,STREET6O8,STREET7O8,STREET8O8",
+    "file": "intersections.geojson.gz",
+    "records": 1984,
+    "retrieved_utc": "2026-12-08T20:17:12.405000+00:00",
+    "stored_sha256": "4d44b241ae483a7dc8d9332357d74946d3b93b5138aeb55c6147144354a6bae6",
+    "content_sha256": "310c1fa3d97e39878562298402ea6639d296d85185acc22172dcfa1f58b5ea98",
+    "metadata_file": "intersections-metadata.json",
+    "metadata_sha256": "d58188570180001d92c1dea3c5044fc63934fcd662ddf46bf307a8b0775c611b"
+  },
+  "tracts2020": {
+    "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/6",
+    "where": "STATE='06' AND COUNTY IN ('001','013')",
+    "fields": "OBJECTID,GEOID,NAME,STATE,COUNTY,TRACT",
+    "file": "tracts2020.geojson.gz",
+    "records": 621,
+    "retrieved_utc": "2026-12-08T20:17:26.390369+00:00",
+    "stored_sha256": "cc5bc47c47feea2e11d9c30d8d6fe7d2f31dade9591d8366c0a1bfb1d7ee547f",
+    "content_sha256": "6a03cd4ff028ad112331d0d9929718c1e14eb4933b9019ff5bc04cf017f072b1",
+    "metadata_file": "tracts2020-metadata.json",
+    "metadata_sha256": "f81ac05e93aa82989b1bd4786c15da4a171a7433f801e9986815680379dacf40"
+  }
+}
