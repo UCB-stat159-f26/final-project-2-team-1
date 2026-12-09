@@ -1,0 +1,9 @@
+specification,term,estimate,n_observations,n_panel_observations,n_tracts,units,ci_lower,ci_upper,successful_replications,attempted_replications,failed_replications,seed,outcome_period,exposure_period,scenario
+joint,between_minus_within,15.028051068855023,272,272,34,collisions per quarter per 100 stops,7.344587068586973,22.623736503474724,2000,2000,0,1592026,quarter,quarter,quarterly
+joint_calls,between_minus_within,12.235702258739797,272,272,34,collisions per quarter per 100 stops,0.5091575246758722,23.762654639115734,2000,2000,0,1592026,quarter,quarter,quarterly
+joint,between_minus_within,16.270024886817865,816,816,34,collisions per month per 100 stops,12.639870114158212,25.430165870827835,2000,2000,0,1592026,month,month,strict_geography
+joint_calls,between_minus_within,14.001359288204128,816,816,34,collisions per month per 100 stops,1.0185639783142433,26.87049435581004,2000,2000,0,1592026,month,month,strict_geography
+joint,between_minus_within,15.430651106896567,782,782,34,collisions per month per 100 stops,8.979138418502995,20.87936682082993,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint_calls,between_minus_within,12.141418123430011,782,782,34,collisions per month per 100 stops,2.4611351079874253,21.456044994509703,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint,between_minus_within,13.58751102897415,782,782,34,collisions per month per 100 stops,9.142028255788416,19.57507566211119,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint_calls,between_minus_within,10.592216277840127,782,782,34,collisions per month per 100 stops,1.1147063210747281,20.256022837378957,2000,2000,0,1592026,month,month,concurrent_on_lag_sample

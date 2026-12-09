@@ -1,0 +1,41 @@
+specification,term,estimate,n_observations,n_panel_observations,n_tracts,units,ci_lower,ci_upper,successful_replications,attempted_replications,failed_replications,seed,outcome_period,exposure_period,scenario
+between,between,13.59967556811794,34,272,34,collisions per quarter per 100 stops,8.672036819095153,20.342202797387746,2000,2000,0,1592026,quarter,quarter,quarterly
+within_fe,within,-1.4283755007370764,272,272,34,collisions per quarter per 100 stops,-5.6301825335418805,3.659961800234441,2000,2000,0,1592026,quarter,quarter,quarterly
+joint,between,13.599675568117966,272,272,34,collisions per quarter per 100 stops,8.67203681909514,20.342202797387742,2000,2000,0,1592026,quarter,quarter,quarterly
+joint,within,-1.4283755007370558,272,272,34,collisions per quarter per 100 stops,-5.630182533541949,3.6599618002344485,2000,2000,0,1592026,quarter,quarter,quarterly
+joint,between_minus_within,15.028051068855023,272,272,34,collisions per quarter per 100 stops,7.344587068586973,22.623736503474724,2000,2000,0,1592026,quarter,quarter,quarterly
+joint_calls,between,9.974451816362949,272,272,34,collisions per quarter per 100 stops,0.6814702185843573,19.886761194812347,2000,2000,0,1592026,quarter,quarter,quarterly
+joint_calls,within,-2.2612504423768485,272,272,34,collisions per quarter per 100 stops,-7.012570437968667,3.0070842386911107,2000,2000,0,1592026,quarter,quarter,quarterly
+joint_calls,calls_between,0.2955966992586936,272,272,34,collisions per quarter per 100 calls,-0.12887281960595154,1.7132704809615695,2000,2000,0,1592026,quarter,quarter,quarterly
+joint_calls,calls_within,0.7111225201627657,272,272,34,collisions per quarter per 100 calls,0.1751785685598519,1.5205075907267556,2000,2000,0,1592026,quarter,quarter,quarterly
+joint_calls,between_minus_within,12.235702258739797,272,272,34,collisions per quarter per 100 stops,0.5091575246758722,23.762654639115734,2000,2000,0,1592026,quarter,quarter,quarterly
+between,between,17.417228044868835,34,816,34,collisions per month per 100 stops,15.37145293133682,24.122968023808863,2000,2000,0,1592026,month,month,strict_geography
+within_fe,within,1.1472031580510413,816,816,34,collisions per month per 100 stops,-2.992179642323028,4.164474025902579,2000,2000,0,1592026,month,month,strict_geography
+joint,between,17.417228044868914,816,816,34,collisions per month per 100 stops,15.37145293133688,24.12296802380875,2000,2000,0,1592026,month,month,strict_geography
+joint,within,1.1472031580510489,816,816,34,collisions per month per 100 stops,-2.992179642323021,4.164474025902579,2000,2000,0,1592026,month,month,strict_geography
+joint,between_minus_within,16.270024886817865,816,816,34,collisions per month per 100 stops,12.639870114158212,25.430165870827835,2000,2000,0,1592026,month,month,strict_geography
+joint_calls,between,14.944662958069566,816,816,34,collisions per month per 100 stops,2.9736147629389658,25.561416461709083,2000,2000,0,1592026,month,month,strict_geography
+joint_calls,within,0.9433036698654372,816,816,34,collisions per month per 100 stops,-3.722438241522459,4.279636991217737,2000,2000,0,1592026,month,month,strict_geography
+joint_calls,calls_between,0.22354188648385417,816,816,34,collisions per month per 100 calls,-0.4527118393505732,1.4099168786199396,2000,2000,0,1592026,month,month,strict_geography
+joint_calls,calls_within,0.16065664317643655,816,816,34,collisions per month per 100 calls,-0.36200834491719996,1.0861116717496093,2000,2000,0,1592026,month,month,strict_geography
+joint_calls,between_minus_within,14.001359288204128,816,816,34,collisions per month per 100 stops,1.0185639783142433,26.87049435581004,2000,2000,0,1592026,month,month,strict_geography
+between,between,13.451187162789498,34,782,34,collisions per month per 100 stops,8.578612147146156,19.960207188729363,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+within_fe,within,-1.9794639441070487,782,782,34,collisions per month per 100 stops,-4.412398786353791,0.9044162179303871,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint,between,13.45118716278951,782,782,34,collisions per month per 100 stops,8.57861214714615,19.960207188729314,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint,within,-1.979463944107056,782,782,34,collisions per month per 100 stops,-4.41239878635379,0.9044162179303871,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint,between_minus_within,15.430651106896567,782,782,34,collisions per month per 100 stops,8.979138418502995,20.87936682082993,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint_calls,between,10.013133885437812,782,782,34,collisions per month per 100 stops,1.2097161923098445,19.52211702999896,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint_calls,within,-2.1282842379922,782,782,34,collisions per month per 100 stops,-4.4811669924491575,0.872560305242291,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint_calls,calls_between,0.28438984659759237,782,782,34,collisions per month per 100 calls,-0.1215481128316028,1.6370932127473259,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint_calls,calls_within,0.6961314636455687,782,782,34,collisions per month per 100 calls,0.07556345498548815,1.453557101442312,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+joint_calls,between_minus_within,12.141418123430011,782,782,34,collisions per month per 100 stops,2.4611351079874253,21.456044994509703,2000,2000,0,1592026,month,preceding month,prior_month_exploratory
+between,between,13.428985632422433,34,782,34,collisions per month per 100 stops,8.480464386936044,19.76936833008641,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+within_fe,within,-0.15852539655167686,782,782,34,collisions per month per 100 stops,-2.803483124611478,2.5169806875649257,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint,between,13.42898563242248,782,782,34,collisions per month per 100 stops,8.480464386935985,19.769368330086323,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint,within,-0.1585253965516702,782,782,34,collisions per month per 100 stops,-2.8034831246111023,2.5169806875649288,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint,between_minus_within,13.58751102897415,782,782,34,collisions per month per 100 stops,9.142028255788416,19.57507566211119,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint_calls,between,9.941171577594229,782,782,34,collisions per month per 100 stops,1.062417303472379,19.514105996114456,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint_calls,within,-0.651044700245897,782,782,34,collisions per month per 100 stops,-3.219907716301676,2.0435090883951053,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint_calls,calls_between,0.28694384408579865,782,782,34,collisions per month per 100 calls,-0.1323935242350613,1.653194503194018,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint_calls,calls_within,0.6960213080634732,782,782,34,collisions per month per 100 calls,0.08768330666228548,1.4790601216824957,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
+joint_calls,between_minus_within,10.592216277840127,782,782,34,collisions per month per 100 stops,1.1147063210747281,20.256022837378957,2000,2000,0,1592026,month,month,concurrent_on_lag_sample
