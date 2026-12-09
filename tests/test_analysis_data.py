@@ -41,3 +41,27 @@ def test_duplicate_and_infinite_counts_rejected():
     panel.loc[0, 'stop_count'] = np.inf
     with pytest.raises(ValueError, match='finite'):
         select_common_sample(panel)
+
+
+def test_calendar_lag_does_not_bridge_gaps_or_cross_tracts():
+    from berkeley_traffic.analysis_data import calendar_lag
+    panel = sample_panel().drop(index=1)
+    lagged = calendar_lag(panel).set_index(['tract_id', 'month'])
+    assert pd.isna(lagged.loc[('a', '2024-03'), 'stop_lag1'])
+    assert pd.isna(lagged.loc[('b', '2024-01'), 'stop_lag1'])
+    assert lagged.loc[('b', '2024-02'), 'stop_lag1'] == 2
+    panel.loc[3, 'primary_eligible'] = False
+    lagged = calendar_lag(panel).set_index(['tract_id', 'month'])
+    assert pd.isna(lagged.loc[('b', '2024-02'), 'stop_lag1'])
+
+
+def test_quarters_require_three_eligible_observed_months():
+    from berkeley_traffic.analysis_data import complete_quarters
+    panel = sample_panel()
+    full = complete_quarters(panel)
+    assert full.stop_count.tolist() == [9, 18, 27]
+    assert set(full.month) == {'2024Q1'}
+    panel.loc[0, 'calls_total'] = np.nan
+    panel.loc[3, 'primary_eligible'] = False
+    assert complete_quarters(panel).tract_id.tolist() == ['c']
+    assert complete_quarters(sample_panel().drop(index=8)).tract_id.tolist() == ['a', 'b']
