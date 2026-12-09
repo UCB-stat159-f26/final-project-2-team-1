@@ -1,0 +1,2 @@
+input_rows,eligible_complete_common_rows,excluded_rows,tracts,periods,start,end,coverage_basis
+816,816,0,34,24,2024-01,2025-12,snapshot_activity_assumption
