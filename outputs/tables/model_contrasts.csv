@@ -1,0 +1,3 @@
+specification,term,estimate,n_observations,n_panel_observations,n_tracts,units,ci_lower,ci_upper,successful_replications,attempted_replications,failed_replications,seed
+joint,between_minus_within,13.795958913015033,816,816,34,collisions per period per 100 stops,9.372210523497174,20.044094517829343,2000,2000,0,1592026
+joint_calls,between_minus_within,10.704203243397732,816,816,34,collisions per period per 100 stops,0.7685722797092981,20.587994059720895,2000,2000,0,1592026
