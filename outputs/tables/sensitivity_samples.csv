@@ -1,0 +1,5 @@
+scenario,n_observations,n_tracts,n_periods,first_period,last_period,stops,collisions,calls,outcome_period
+quarterly,272,34,8,2024Q1,2025Q4,5965,1647,98253,quarter
+strict_geography,816,34,24,2024-01,2025-12,2189,682,31197,month
+prior_month_exploratory,782,34,23,2024-02,2025-12,5769,1574,94333,month
+concurrent_on_lag_sample,782,34,23,2024-02,2025-12,5769,1574,94333,month

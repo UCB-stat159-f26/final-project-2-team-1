@@ -54,3 +54,40 @@ def decompose_between_within(panel, columns=('stop_count', 'calls_total')):
         result[f'{column}_between'] = mean
         result[f'{column}_within'] = result[column] - mean
     return result
+
+
+def calendar_lag(panel):
+    """Return panel with stop_lag1 from the same tract's preceding calendar month.
+
+    A DataFrame with unique tract/month keys and primary_eligible is required.
+    Missing months, missing stops, and ineligible preceding rows produce missing
+    lags. Rows are never bridged across gaps or tracts. Current rows are retained
+    so later common-sample selection can report their exclusion.
+    """
+    if panel.duplicated(['tract_id', 'month']).any():
+        raise ValueError('Duplicate tract-month rows')
+    previous = panel[['tract_id', 'month', 'stop_count', 'primary_eligible']].copy()
+    previous['month'] = (pd.PeriodIndex(previous.month, freq='M') + 1).astype(str)
+    previous['stop_lag1'] = previous.stop_count.where(previous.primary_eligible.fillna(False))
+    return panel.merge(previous[['tract_id', 'month', 'stop_lag1']],
+                       on=['tract_id', 'month'], how='left', validate='one_to_one')
+
+
+def complete_quarters(panel):
+    """Sum counts only for complete three-month eligible calendar quarters.
+
+    Input is a monthly panel DataFrame. Returns tract-quarter rows with month
+    holding year-quarter labels for the shared model interface. Missing counts
+    or any ineligible month exclude the entire tract-quarter; sums never fill
+    unknown months. Caller selects common quarters across tracts before fitting.
+    """
+    if panel.duplicated(['tract_id', 'month']).any():
+        raise ValueError('Duplicate tract-month rows')
+    data = panel.copy()
+    data['quarter'] = pd.PeriodIndex(data.month, freq='M').asfreq('Q').astype(str)
+    valid = data.primary_eligible.fillna(False) & data[COUNTS].notna().all(axis=1)
+    groups = data.loc[valid].groupby(['tract_id', 'quarter'])
+    totals = groups[COUNTS].sum(min_count=3)
+    totals = totals.loc[groups.size() == 3].reset_index().rename(columns={'quarter': 'month'})
+    totals['primary_eligible'] = True
+    return totals
