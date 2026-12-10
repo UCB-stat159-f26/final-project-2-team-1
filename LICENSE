@@ -1,0 +1,56 @@
+Licensing for the repository "final-project-2-team-1"
+(Traffic stops and collisions in Berkeley, UC Berkeley STAT 159, Fall 2026)
+
+Authors: Ted Dodampegamage, Suvan Kapoor, James Wang, and Yiwei Zhao.
+
+This repository combines three kinds of material with different terms,
+following the "reproducible research standard" of licensing code, text,
+and data in comparable open terms with attribution.
+
+1. Original code (the berkeley_traffic package, tests, Makefile, build and
+   publication configuration, and the code cells of the notebooks) is
+   released under the MIT License, reproduced below.
+
+2. Original text, figures, and documentation (the narrative cells of the
+   notebooks, the rendered website and PDF, the saved figures and result
+   tables under outputs/, and the files under docs/) are released under the
+   Creative Commons Attribution 4.0 International License (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/. Attribute the work to the
+   four authors above and link to the repository.
+
+3. Third-party data are NOT covered by the licenses above. The frozen
+   Berkeley Police Department datasets under data/raw/ are unchanged copies
+   of public records published by the City of Berkeley Police Department on
+   the BPD Transparency Hub; the publisher stated no license at retrieval.
+   The references under data/reference/ are unchanged copies of City of
+   Berkeley street and intersection layers and U.S. Census Bureau TIGER/Line
+   tract boundaries. They are redistributed here solely for reproducibility,
+   with their provenance recorded in data/raw/README.md and
+   data/reference/README.md, and remain subject to their publishers' terms.
+   Derived tables under data/processed/ and outputs/ are counts and
+   aggregates computed from those sources; the authors claim no ownership of
+   the underlying records.
+
+----------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Ted Dodampegamage, Suvan Kapoor, James Wang, and Yiwei Zhao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
