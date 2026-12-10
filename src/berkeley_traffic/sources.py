@@ -1,14 +1,13 @@
-"""Retrieve, freeze, and verify the official BPD source snapshots.
+"""Download, freeze, and verify the official BPD source snapshots.
 
-Routine reproduction never downloads data: it reads the frozen files in
-``data/raw/`` and verifies them against ``data/raw/manifest.json``. Refreshing
-the snapshots is an explicit operation (``make data-refresh``), because a
-refresh changes the analysis inputs.
-
-Each snapshot is stored gzip-compressed with a fixed header timestamp so the
-compressed bytes are deterministic. The manifest records the SHA-256 of both
-the bytes served by the source (``source_sha256``) and the stored file
-(``stored_sha256``).
+- Normal runs never download: they read ``data/raw/`` and check it against
+  ``data/raw/manifest.json``.
+- ``make data-refresh`` downloads new snapshots; use it only on purpose,
+  because it changes the analysis inputs.
+- Files are gzipped with a fixed header, so the same content always gives
+  the same bytes.
+- The manifest keeps two SHA-256 checksums: ``source_sha256`` (bytes as
+  served) and ``stored_sha256`` (the ``.gz`` file).
 """
 
 from __future__ import annotations
@@ -35,23 +34,14 @@ PAGE_SIZE = 1000
 
 @dataclass(frozen=True)
 class Source:
-    """An official BPD dataset registered in the research design.
+    """One official BPD dataset from the research design.
 
-    Attributes
-    ----------
-    name : str
-        Short key used throughout the package (``stops``, ``collisions``,
-        ``calls``).
-    item_id : str
-        ArcGIS Online item identifier of the official source.
-    kind : str
-        ``"csv_item"`` for a CSV file item downloaded as published, or
-        ``"feature_layer"`` for a hosted feature service layer that is paged
-        into GeoJSON.
-    filename : str
-        Stored file name inside ``data/raw/``.
-    layer_url : str or None
-        Feature service layer URL, required when ``kind == "feature_layer"``.
+    - ``name`` (str): short key: ``stops``, ``collisions`` or ``calls``.
+    - ``item_id`` (str): ArcGIS Online item ID.
+    - ``kind`` (str): ``"csv_item"`` (CSV downloaded as published) or
+      ``"feature_layer"`` (map layer paged into GeoJSON).
+    - ``filename`` (str): stored file name in ``data/raw/``.
+    - ``layer_url`` (str or None): layer URL; needed for ``"feature_layer"``.
     """
 
     name: str
@@ -93,36 +83,20 @@ SOURCES: dict[str, Source] = {
 
 
 def sha256_bytes(data: bytes) -> str:
-    """Return the hexadecimal SHA-256 digest of ``data``.
+    """Return the SHA-256 checksum of ``data``.
 
-    Parameters
-    ----------
-    data : bytes
-        Content to hash.
-
-    Returns
-    -------
-    str
-        64-character lowercase hexadecimal digest.
+    - ``data`` (bytes): content to hash.
+    - Returns (str): 64-character hex digest.
     """
     return hashlib.sha256(data).hexdigest()
 
 
 def gzip_deterministic(data: bytes) -> bytes:
-    """Compress ``data`` with gzip using a fixed timestamp and no file name.
+    """Gzip ``data`` with a fixed header so the output is repeatable.
 
-    Fixing the header makes identical input produce identical output, so the
-    stored checksum depends only on the content.
-
-    Parameters
-    ----------
-    data : bytes
-        Uncompressed content.
-
-    Returns
-    -------
-    bytes
-        Gzip-compressed content.
+    - ``data`` (bytes): uncompressed content.
+    - Returns (bytes): compressed content; the same input always gives the
+      same bytes, so the checksum depends only on the content.
     """
     buffer = io.BytesIO()
     with gzip.GzipFile(fileobj=buffer, mode="wb", mtime=0, filename="") as handle:
@@ -131,10 +105,11 @@ def gzip_deterministic(data: bytes) -> bytes:
 
 
 def _request_json(session: requests.Session, url: str, data: dict | None = None) -> dict:
-    """POST (or GET when ``data`` is None) and decode an ArcGIS JSON reply.
+    """Send an ArcGIS request and return the decoded JSON.
 
-    Retries transient failures up to five times. ArcGIS reports some errors
-    inside an HTTP 200 body, so those raise as well.
+    - Uses GET when ``data`` is None, otherwise POST.
+    - Retries up to five times on failure.
+    - Raises if ArcGIS hides an error inside a normal (HTTP 200) reply.
     """
     for attempt in range(5):
         try:
@@ -155,21 +130,12 @@ def _request_json(session: requests.Session, url: str, data: dict | None = None)
 
 
 def fetch_item_metadata(session: requests.Session, item_id: str) -> dict:
-    """Return provenance fields for an ArcGIS Online item.
+    """Return provenance details for an ArcGIS Online item.
 
-    Parameters
-    ----------
-    session : requests.Session
-        HTTP session.
-    item_id : str
-        ArcGIS item identifier.
-
-    Returns
-    -------
-    dict
-        Title, type, owner, created/modified timestamps (UTC ISO 8601),
-        published size, and the published license/access text (empty when
-        the publisher supplied none).
+    - ``session`` (requests.Session): HTTP session.
+    - ``item_id`` (str): ArcGIS item ID.
+    - Returns (dict): title, type, owner, created/modified times (UTC),
+      published size, and license/access text (empty if none was given).
     """
     item = _request_json(session, ITEM_API.format(item_id=item_id))
 
@@ -193,24 +159,12 @@ def fetch_item_metadata(session: requests.Session, item_id: str) -> dict:
 
 
 def download_csv_item(session: requests.Session, item_id: str) -> bytes:
-    """Download a CSV file item exactly as published.
+    """Download a CSV item exactly as published.
 
-    Parameters
-    ----------
-    session : requests.Session
-        HTTP session.
-    item_id : str
-        ArcGIS item identifier of a CSV item.
-
-    Returns
-    -------
-    bytes
-        Raw file content.
-
-    Raises
-    ------
-    requests.HTTPError
-        If the download fails.
+    - ``session`` (requests.Session): HTTP session.
+    - ``item_id`` (str): ArcGIS ID of a CSV item.
+    - Returns (bytes): raw file content.
+    - Raises ``requests.HTTPError`` if the download fails.
     """
     response = session.get(ITEM_API.format(item_id=item_id) + "/data", timeout=600)
     response.raise_for_status()
@@ -218,30 +172,18 @@ def download_csv_item(session: requests.Session, item_id: str) -> bytes:
 
 
 def download_feature_layer(session: requests.Session, layer_url: str) -> tuple[bytes, int]:
-    """Download every feature of a hosted layer as one GeoJSON document.
+    """Download every feature of a map layer as one GeoJSON file.
 
-    All object IDs are listed first and then requested in pages of
-    ``PAGE_SIZE``, so the result does not depend on the server's maximum
-    record count. Geometry is requested in WGS 84 (EPSG:4326). Attribute
-    values are kept as served (dates remain epoch milliseconds).
-
-    Parameters
-    ----------
-    session : requests.Session
-        HTTP session.
-    layer_url : str
-        Feature service layer URL ending in the layer index.
-
-    Returns
-    -------
-    tuple of (bytes, int)
-        UTF-8 GeoJSON FeatureCollection sorted by object ID, and the number
-        of object IDs the server reported.
-
-    Raises
-    ------
-    RuntimeError
-        If the number of downloaded features differs from the reported count.
+    - Lists all object IDs first, then fetches them ``PAGE_SIZE`` at a time,
+      so the server's record limit cannot cut the download short.
+    - Geometry is in WGS 84 (EPSG:4326); attributes are kept as served
+      (dates stay in epoch milliseconds).
+    - ``session`` (requests.Session): HTTP session.
+    - ``layer_url`` (str): layer URL ending in the layer number.
+    - Returns (bytes, int): GeoJSON sorted by object ID, and the number of
+      object IDs the server reported.
+    - Raises ``RuntimeError`` if the downloaded count differs from the
+      server's count.
     """
     query_url = f"{layer_url}/query"
     ids = _request_json(
@@ -273,10 +215,10 @@ def download_feature_layer(session: requests.Session, layer_url: str) -> tuple[b
 
 
 def count_records(source: Source, data: bytes) -> int:
-    """Count data records in uncompressed snapshot content.
+    """Count the records in uncompressed snapshot content.
 
-    CSV records are counted with a CSV parser (quoted fields may contain
-    newlines); GeoJSON records are features.
+    - CSV: counted with a CSV parser, since quoted fields can contain newlines.
+    - GeoJSON: counts features.
     """
     if source.kind == "feature_layer":
         return len(json.loads(data)["features"])
@@ -287,20 +229,11 @@ def count_records(source: Source, data: bytes) -> int:
 
 
 def refresh_snapshots(names: list[str] | None = None) -> dict:
-    """Download, freeze, and register fresh snapshots of the official sources.
+    """Download fresh snapshots and rewrite ``data/raw/manifest.json``.
 
-    This replaces the frozen inputs and rewrites ``data/raw/manifest.json``.
-    It is intended only for deliberate refreshes, never routine reproduction.
-
-    Parameters
-    ----------
-    names : list of str, optional
-        Subset of ``SOURCES`` keys to refresh; all sources by default.
-
-    Returns
-    -------
-    dict
-        The updated manifest.
+    - Replaces the frozen inputs; for deliberate refreshes only.
+    - ``names`` (list of str, optional): sources to refresh; default is all.
+    - Returns (dict): the updated manifest.
     """
     names = names or list(SOURCES)
     manifest = load_manifest() if MANIFEST_PATH.exists() else {"sources": {}}
@@ -339,44 +272,21 @@ def refresh_snapshots(names: list[str] | None = None) -> dict:
 def load_manifest(path: Path = MANIFEST_PATH) -> dict:
     """Read the snapshot manifest.
 
-    Parameters
-    ----------
-    path : pathlib.Path, optional
-        Manifest location; defaults to ``data/raw/manifest.json``.
-
-    Returns
-    -------
-    dict
-        Parsed manifest.
-
-    Raises
-    ------
-    FileNotFoundError
-        If no snapshots have been frozen.
+    - ``path`` (Path, optional): defaults to ``data/raw/manifest.json``.
+    - Returns (dict): the parsed manifest.
+    - Raises ``FileNotFoundError`` if no snapshots have been frozen.
     """
     return json.loads(Path(path).read_text())
 
 
 def verify_snapshots(manifest: dict | None = None, root: Path = REPO_ROOT) -> dict[str, bool]:
-    """Check every frozen snapshot against its recorded checksums.
+    """Check each frozen snapshot against its recorded checksums.
 
-    Parameters
-    ----------
-    manifest : dict, optional
-        Parsed manifest; read from disk when omitted.
-    root : pathlib.Path, optional
-        Repository root that manifest file paths are relative to.
-
-    Returns
-    -------
-    dict of str to bool
-        For each source, True when both the stored file and its decompressed
-        content match the manifest.
-
-    Raises
-    ------
-    FileNotFoundError
-        If a registered snapshot file is missing.
+    - ``manifest`` (dict, optional): read from disk if omitted.
+    - ``root`` (Path, optional): repository root for the manifest's paths.
+    - Returns (dict of str to bool): True for a source when both the stored
+      file and its contents match the manifest.
+    - Raises ``FileNotFoundError`` if a snapshot file is missing.
     """
     manifest = manifest if manifest is not None else load_manifest()
     results = {}
@@ -391,28 +301,14 @@ def verify_snapshots(manifest: dict | None = None, root: Path = REPO_ROOT) -> di
 
 
 def load_snapshot(name: str, root: Path = REPO_ROOT):
-    """Load a frozen snapshot without altering any value.
+    """Load a frozen snapshot without changing any values.
 
-    Parameters
-    ----------
-    name : str
-        A key of ``SOURCES``: ``"stops"``, ``"collisions"``, or ``"calls"``.
-    root : pathlib.Path, optional
-        Repository root containing ``data/raw``.
-
-    Returns
-    -------
-    pandas.DataFrame or geopandas.GeoDataFrame
-        CSV sources are read with every column as string so identifiers keep
-        their leading zeros. The collision layer is returned as a
-        GeoDataFrame in EPSG:4326.
-
-    Raises
-    ------
-    KeyError
-        If ``name`` is not a registered source.
-    FileNotFoundError
-        If the snapshot has not been frozen.
+    - ``name`` (str): ``"stops"``, ``"collisions"`` or ``"calls"``.
+    - ``root`` (Path, optional): repository root containing ``data/raw``.
+    - Returns: a DataFrame for the CSV sources (every column as text, so IDs
+      keep leading zeros), or a GeoDataFrame in EPSG:4326 for collisions.
+    - Raises ``KeyError`` for an unknown name and ``FileNotFoundError`` if
+      the snapshot has not been frozen.
     """
     source = SOURCES[name]
     path = Path(root) / "data" / "raw" / source.filename
@@ -427,7 +323,7 @@ def load_snapshot(name: str, root: Path = REPO_ROOT):
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Command-line entry point: verify (default) or refresh the snapshots."""
+    """Command-line entry point: verify the snapshots, or refresh them with ``--refresh``."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--refresh", action="store_true", help="download new snapshots")
     parser.add_argument("--only", nargs="*", choices=sorted(SOURCES), help="sources to refresh")

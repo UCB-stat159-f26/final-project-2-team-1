@@ -25,7 +25,7 @@
     "src/berkeley_traffic/plotting.py": "1f4c658c571d46f3689b7e6d8e1131ef15536e7cda5bdda386b474baa1359318",
     "src/berkeley_traffic/references.py": "4815f07dab86a6e80c53d24fdfa01e85d8d6c06db3213ceb7261cf1deaa511ca",
     "src/berkeley_traffic/sensitivity.py": "4617dc61895ac845a6d4a9d98978707f7f449bb7acbc32974d4f445f91793458",
-    "src/berkeley_traffic/sources.py": "b864aef7424e37aac5cae7810c827fac01b8830e09fa9ad99789e9daa246c569"
+    "src/berkeley_traffic/sources.py": "bc7ee3c0b1602fe8e200037115d9f5bb8b65e048b3b2e753a008ec9626a04db7"
   },
   "study_start": "2024-01",
   "study_end": "2025-12",
