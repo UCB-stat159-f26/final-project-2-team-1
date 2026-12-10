@@ -21,7 +21,7 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 - [x] Complete README setup, testing, execution, automation, website, PDF, and Binder instructions.
 - [ ] State code/content licenses and preserve third-party data terms. Status: `LICENSE` states MIT for code, CC BY 4.0 for original content, and the publishers' terms for data; team confirmation of this choice is pending.
 - [x] Exclude checkpoints, caches, environments, and accidental files from Git. Verified tracked-file audit.
-- [x] Verify Binder execution and display its badge in README and website. Evidence: badge in README and on the site; the badge URL built and launched JupyterLab on mybinder.org, and the main report ran end to end there (`docs/publication-record.md`).
+- [x] Verify Binder execution and display its badge in README and website. Evidence: badge in README and on the site; the badge URL built and launched JupyterLab on mybinder.org, the main report ran end to end there, and `make all` later executed notebooks 01–07 on a Binder server (`docs/publication-record.md`).
 - [ ] ai-documentation.txt will be supplied by Suvan; no file was added during data-preparation completion.
 - [x] Publish a Quarto-generated website on GitHub Pages. Evidence: <https://ucb-stat159-f26.github.io/final-project-2-team-1/> deployed by `.github/workflows/publish.yml` (run 3 succeeded); live pages and PDF checked (`docs/publication-record.md`).
 

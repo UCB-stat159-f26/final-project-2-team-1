@@ -214,7 +214,8 @@ and results, and the [requirements checklist](docs/requirements-checklist.md)
 tracks each deliverable.
 
 Also verified: the GitHub Pages deployment (live site and PDF linked above)
-and a Binder launch in which the main report ran end to end.
+and Binder, where `make test` passed and `make all` executed notebooks
+01–07 end to end.
 
 Still awaiting input: personal reflections from Ted, Suvan, and Yiwei, team agreement
 on the contribution statements in the About notebook, the team's confirmation
