@@ -85,3 +85,52 @@ def test_load_snapshot_preserves_identifier_text():
     stops = sources.load_snapshot("stops")
     assert stops["LEA_Record_ID"].str.startswith("B").all()
     assert stops["PersonNum"].dtype == object
+
+
+class _FakeResponse:
+    def __init__(self, payload=None, error=None):
+        self.payload, self.error = payload, error
+
+    def raise_for_status(self):
+        if self.error:
+            raise self.error
+
+    def json(self):
+        return self.payload
+
+
+class _FakeSession:
+    """Returns queued responses in order and records each call."""
+
+    def __init__(self, responses):
+        self.responses, self.calls = list(responses), []
+
+    def get(self, url, **kwargs):
+        self.calls.append(("GET", url))
+        return self.responses.pop(0)
+
+    def post(self, url, data=None, **kwargs):
+        self.calls.append(("POST", data))
+        return self.responses.pop(0)
+
+
+@pytest.fixture
+def no_sleep(monkeypatch):
+    monkeypatch.setattr(sources.time, "sleep", lambda seconds: None)
+
+
+def test_request_json_retries_after_failure(no_sleep):
+    session = _FakeSession([
+        _FakeResponse(error=sources.requests.ConnectionError("down")),
+        _FakeResponse({"ok": 1}),
+    ])
+    assert sources._request_json(session, "https://example.test") == {"ok": 1}
+    assert len(session.calls) == 2
+
+
+def test_request_json_raises_error_inside_ok_reply(no_sleep):
+    # ArcGIS can report an error in a normal HTTP 200 reply.
+    session = _FakeSession([_FakeResponse({"error": {"code": 400}})] * 5)
+    with pytest.raises(RuntimeError, match="ArcGIS error"):
+        sources._request_json(session, "https://example.test", {"f": "json"})
+    assert len(session.calls) == 5
