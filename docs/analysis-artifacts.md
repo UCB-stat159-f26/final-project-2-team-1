@@ -40,6 +40,7 @@ are not captured by this bootstrap.
 | `monthly_counts.png` | Monthly recorded stops, collisions, and calls across 34 tracts, Jan 2024–Dec 2025; separate count axes. | Citywide co-movement does not identify within-tract associations. |
 | `count_distributions.png` | Distribution of each count over 816 tract-months. | Zeros indicate no assigned records under the coverage assumption. |
 | `between_within_scatter.png` | Tract-average stop/collision counts beside deviations from tract means. | Within plot has not removed calendar-month effects. |
+| `between_tract_fit.png` | Mean monthly collisions against mean monthly stops for 34 tracts, with the between-tract OLS line (13.60 per 100 stops) over the observed range. | Cross-sectional association of recorded counts; one high-stop tract sits far to the right, and the leave-one-tract-out results describe its influence. |
 | `tract_activity_map.png` | Mean monthly recorded stops, collisions, and calls in clipped tract proxies; independent color scales. | Aggregate counts reflect activity and matching, not exposure-adjusted risk. |
 | `calls_demand.png` | Mean monthly calls versus stops and collisions across 34 tracts. | Total calls include potentially overlapping police/collision activity. |
 | `association_intervals.png` | Joint between, within, and direct-difference estimates with 95% tract-bootstrap intervals, with/without calls. | Conditional observational uncertainty, not causal effects. |
