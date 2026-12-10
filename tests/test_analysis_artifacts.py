@@ -14,6 +14,15 @@ def test_analysis_manifest_hashes_match_saved_files():
         assert hashlib.sha256((REPO_ROOT / name).read_bytes()).hexdigest() == expected, name
 
 
+def test_analysis_manifest_lists_every_current_module_notebook_and_output():
+    manifest = json.loads((REPO_ROOT / 'outputs/audits/analysis_manifest.json').read_text())
+    current = set()
+    for pattern in ['src/berkeley_traffic/*.py', 'notebooks/0[345]_*.ipynb',
+                    'outputs/figures/*.png', 'outputs/tables/*.csv', 'outputs/tables/*.parquet']:
+        current.update(str(path.relative_to(REPO_ROOT)) for path in REPO_ROOT.glob(pattern))
+    assert not current - set(manifest['sha256']), sorted(current - set(manifest['sha256']))
+
+
 def test_saved_intervals_and_contrasts_match_paired_replicates():
     for prefix in ['', 'sensitivity_']:
         table_name = 'model_results.csv' if not prefix else 'sensitivity_results.csv'
