@@ -68,6 +68,20 @@ def test_calendar_lag_does_not_bridge_gaps_or_cross_tracts():
     assert pd.isna(lagged.loc[('b', '2024-02'), 'stop_lag1'])
 
 
+def test_lags_and_quarters_follow_the_calendar_across_years():
+    from berkeley_traffic.analysis_data import calendar_lag, complete_quarters
+    months = ['2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04']
+    panel = pd.DataFrame({'tract_id': np.repeat(['a', 'b', 'c'], 6), 'month': months * 3,
+                          'stop_count': np.arange(18.), 'collision_count': 1., 'calls_total': 10.,
+                          'primary_eligible': True})
+    lagged = calendar_lag(panel).set_index(['tract_id', 'month'])
+    assert lagged.loc[('a', '2025-01'), 'stop_lag1'] == 1
+    assert pd.isna(lagged.loc[('b', '2024-11'), 'stop_lag1'])
+    quarters = complete_quarters(panel).set_index('tract_id')
+    assert set(quarters.month) == {'2025Q1'}
+    assert quarters.stop_count.tolist() == [2 + 3 + 4, 8 + 9 + 10, 14 + 15 + 16]
+
+
 def test_quarters_require_three_eligible_observed_months():
     from berkeley_traffic.analysis_data import complete_quarters
     panel = sample_panel()
