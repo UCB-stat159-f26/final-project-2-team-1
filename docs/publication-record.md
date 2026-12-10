@@ -128,10 +128,25 @@ of these pull requests occurred.
   saved tables." Notebooks 01–05 were not re-executed on Binder in this
   check.
 
+## Binder execution of all notebooks (observed December 10, 2026)
+
+- mybinder.org built the image for `main` at `8839484` (after PR #18), but
+  the 2i2c federation member it routed to could not start a server ("Spawn
+  failed: Cannot connect to host"), a service-side failure. The same commit
+  was then built and launched on the BIDS member
+  (`bids.mybinder.org/build/gh/UCB-stat159-f26/final-project-2-team-1/<sha>`).
+- In a terminal of that Binder server (Python 3.12.8), `make test
+  PYTHON=python` passed 73 tests and `make all PYTHON=python` executed
+  notebooks 01–07 in fresh kernels in 2 m 17 s, exiting 0; the main report's
+  final check therefore passed against the regenerated tables.
+- Compared with the committed files, processed data had identical contents,
+  model, bootstrap, and summary tables differed by at most 4.7e-13, and two
+  figures differed only in rendered bytes. Nothing from the Binder session was
+  committed.
+
 ## Unresolved requirements
 
 - Personal reflections from Ted, Suvan, and Yiwei, in their own words.
 - Team agreement on the contribution statements.
 - Team confirmation of the licensing choice recorded in `LICENSE`.
 - `ai-documentation.txt` (Suvan).
-- Binder execution of notebooks 01–05 (only the main report was run there).
