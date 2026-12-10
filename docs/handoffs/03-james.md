@@ -74,3 +74,41 @@ all numerical tables and bootstrap diagnostics remained unchanged. A real
 `make env` update with the pinned Matplotlib dependency succeeded, followed
 by `make test check` through the Conda command path (54 passed). A tracked-file
 audit found no notebook checkpoints, environments, caches, or build outputs.
+
+## Follow-up review by James Wang
+
+James Wang checked the merged analysis against the assigned scope after the
+publication work and added follow-up commits with his own Git identity on
+`analysis/descriptive-patterns`, `analysis/between-within`, and
+`analysis/robustness`. These branches await review; no merge is implied.
+
+The analysis manifest had been written before `report.py` and `publish.py`
+existed, so executing notebook 05 from a clean `main` changed a tracked file.
+A test now requires the manifest to list every current module, analysis
+notebook, figure, and table, and the manifest was rewritten.
+
+Notebook 03 now asserts that panel totals equal the assigned counts in
+`outputs/audits/panel_reconciliation.csv` and shows monthly assignment shares
+by source (calls 80.4–82.9%). It reports pooled tract-month distributions and
+the five tracts with the most events of each type, which hold 42% of stops,
+33% of collisions, and 41% of calls; these tracts are retained. The
+within-tract scatter is labelled by its 816 tract-months. Calls for service
+have their own section: total calls correlate with stops (0.76) and collisions
+(0.70) across tract means, but only weakly within tracts (0.16 and 0.13).
+Notebook 04 saves `between_tract_fit.png`, the between-tract OLS line over the
+observed tract means, and states the within-tract estimand in plain terms.
+New tests cover sample guards, stops without between or within variation,
+lags and quarters across a year boundary, and the interval plotting helper.
+The artifact index lists the exact specifications and an interpretation limit
+for every saved table. No estimate, interval, sample, or frozen input changed.
+
+Conda was not installed on the machine used for this follow-up, so checks
+used Python 3.12.8 with the pinned package versions from PyPI wheels. In that
+environment `make check test all` passed 73 tests and executed notebooks
+01–07 in fresh kernels. Processed data had identical contents and all figures
+and descriptive tables were byte-identical. Model and bootstrap tables
+differed from the committed Conda outputs only by floating-point noise (at
+most 1e-12), consistent with a different BLAS library; repeated runs in that
+environment were identical. The committed Conda tables were therefore kept.
+Real `make env` creation and byte-identical reproduction were not repeated
+for this follow-up.

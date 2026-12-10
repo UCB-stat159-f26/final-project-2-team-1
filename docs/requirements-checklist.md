@@ -17,7 +17,7 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 - [x] Verify environment creation and updating from environment.yml. Evidence: real `make env` create and update runs with Miniforge conda 26.9.4 on macOS arm64 (Ted, `feat/data-snapshots`); updated analysis environment verified with pinned Matplotlib by Suvan.
 - [x] Make all executes every implemented numbered notebook in dependency order with fresh kernels. Evidence: notebooks 01–07 executed by `make all` on Linux x86-64 (`docs/publication-record.md`).
 - [x] Set seeds for stochastic work. Evidence: seed 1592026, 2,000 tract-bootstrap replications per scenario, saved diagnostics and analysis manifest.
-- [ ] Demonstrate meaningful commits, branches, and actual team collaboration. Status: incremental commits merged through PRs #9–#12 continue the branch/PR pattern; collaboration evidence beyond Suvan's and Ted's commits is not in the repository, and no PR was reviewed by a teammate.
+- [ ] Demonstrate meaningful commits, branches, and actual team collaboration. Status: merged PRs contain commits by Suvan (#1–#3, #5–#8), Ted (#4), and Yiwei (#9–#14); James's follow-up commits are on the `analysis/*` branches awaiting review. No PR has been reviewed by a teammate.
 - [x] Complete README setup, testing, execution, automation, website, PDF, and Binder instructions.
 - [ ] State code/content licenses and preserve third-party data terms. Status: `LICENSE` states MIT for code, CC BY 4.0 for original content, and the publishers' terms for data; team confirmation of this choice is pending.
 - [x] Exclude checkpoints, caches, environments, and accidental files from Git. Verified tracked-file audit.

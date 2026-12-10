@@ -51,3 +51,12 @@ def test_models_share_missing_calls_sample_and_reject_no_variation():
     data.stop_count = 100
     with pytest.raises(ValueError, match='Rank-deficient'):
         fit_association_models(data)
+
+
+@pytest.mark.parametrize('remove', ['between', 'within'])
+def test_stops_without_between_or_within_variation_are_rejected(remove):
+    data = synthetic_panel()
+    mean = data.groupby('tract_id').stop_count.transform('mean')
+    data['stop_count'] = data.stop_count - mean + 200 if remove == 'between' else mean
+    with pytest.raises(ValueError, match='Rank-deficient'):
+        fit_association_models(data)
