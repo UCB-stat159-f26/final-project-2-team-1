@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import hashlib
 import io
@@ -222,8 +223,6 @@ def count_records(source: Source, data: bytes) -> int:
     """
     if source.kind == "feature_layer":
         return len(json.loads(data)["features"])
-    import csv
-
     reader = csv.reader(io.StringIO(data.decode("utf-8-sig")))
     return sum(1 for _ in reader) - 1
 
