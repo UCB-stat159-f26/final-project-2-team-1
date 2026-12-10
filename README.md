@@ -1,8 +1,14 @@
 # Traffic stops and collisions in Berkeley
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-1/HEAD?urlpath=lab/tree/notebooks/06_main_report.ipynb)
+[![Publish website](https://github.com/UCB-stat159-f26/final-project-2-team-1/actions/workflows/publish.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-2-team-1/actions/workflows/publish.yml)
+
 **Authors:** Ted Dodampegamage, Suvan Kapoor, James Wang, and Yiwei Zhao
 
-**Course:** UC Berkeley STAT 159
+**Course:** UC Berkeley STAT 159, Fall 2026
+
+**Website:** <https://ucb-stat159-f26.github.io/final-project-2-team-1/> ·
+**Report PDF:** <https://ucb-stat159-f26.github.io/final-project-2-team-1/notebooks/06_main_report.pdf>
 
 ## Research question
 
@@ -60,10 +66,13 @@ contrast, but the adjusted magnitude is sensitive to individual tracts. These
 associations do not identify enforcement effects or collision risk without
 traffic exposure. Total calls may overlap with police activity and collisions.
 
-Data preparation and analysis notebooks 01–05 are complete. The main narrative
-report, authentic author reflections, website, PDF, and Binder deployment remain
-in development. [Analysis artifacts](docs/analysis-artifacts.md) lists the saved
-figures, model tables, sample definitions, uncertainty, and interpretation limits.
+The full argument, with model specifications, figures, sensitivity analyses, and
+limitations, is in the [main report](notebooks/06_main_report.ipynb), which loads
+saved results only and is the single source of the website report and the PDF.
+[Analysis artifacts](docs/analysis-artifacts.md) lists the saved figures, model
+tables, sample definitions, uncertainty, and interpretation limits. The
+[About notebook](notebooks/07_about.ipynb) records author contributions and
+reflections; see [Status](#status) for what still awaits member input.
 
 ## Installation
 
@@ -78,9 +87,15 @@ conda activate berkeley-traffic
 
 `make env` creates the environment from [environment.yml](environment.yml), or
 updates it if it already exists, then installs the package in editable mode.
-Set `CONDA=/absolute/path/to/conda` on Make commands if Conda is not on PATH.
-Creation and updating were verified on macOS arm64 with Python 3.12.8 and
-Miniforge Conda 26.9.4. Other platforms have not yet been verified.
+Set `CONDA=/absolute/path/to/conda` on Make commands if Conda is not on PATH, or
+`PYTHON=python` to use an already activated environment. Creation and updating
+were verified on macOS arm64 with Python 3.12.8 and Miniforge Conda 26.9.4; the
+same pinned packages were also verified on Linux x86-64 with Python 3.12 (see
+[the publication record](docs/publication-record.md)).
+
+To render the website and PDF you also need [Quarto](https://quarto.org) 1.7 or
+later and a LaTeX engine; `quarto install tinytex` provides one without a system
+TeX installation.
 
 ## Reproduction and tests
 
@@ -91,6 +106,7 @@ make check
 make test
 make data
 make all
+make website
 ```
 
 | Command | Behavior |
@@ -98,7 +114,10 @@ make all
 | `make check` | Check package import and Git whitespace |
 | `make test` | Run data-preparation, model, bootstrap, sensitivity, and artifact-integrity tests |
 | `make data` | Verify frozen inputs and rebuild event tables, location cache, audits, and both panels offline |
-| `make all` | Execute every implemented numbered notebook in order, each in a fresh kernel |
+| `make all` | Execute notebooks 01–07 in order, each in a fresh kernel, into `build/executed/` |
+| `make website` | Execute the notebooks, then render the Quarto website and the report PDF into `_site/` |
+| `make pdf` | Execute the notebooks, then render only the main report to `build/06_main_report.pdf` |
+| `make publication-check` | `make check test all`, plus a check that no build outputs or checkpoints are tracked |
 | `make data-verify` | Verify all three raw snapshot checksums |
 | `make references-verify` | Verify geographic snapshot and metadata checksums |
 | `make data-refresh` | Explicitly replace BPD snapshots using the network |
@@ -107,8 +126,9 @@ make all
 Normal reproduction does not download new data. Refresh commands change analysis
 inputs and require rebuilding and reviewing downstream audits. The data build
 takes roughly a minute after installation on the verified machine. Analysis uses 2,000 whole-tract bootstrap replications per scenario
-with seed 1592026; all five notebooks run through `make all`. Environment
-installation depends on download speed.
+with seed 1592026; all seven notebooks run through `make all` in about two
+minutes on the verified machines. Environment installation depends on download
+speed.
 
 Editable notebooks execute in this order:
 
@@ -117,11 +137,29 @@ Editable notebooks execute in this order:
 3. [Descriptive patterns](notebooks/03_descriptive_patterns.ipynb).
 4. [Between and within associations](notebooks/04_between_within.ipynb).
 5. [Sensitivity analyses](notebooks/05_sensitivity.ipynb).
+6. [Main report](notebooks/06_main_report.ipynb): the narrative, loading saved tables and figures only.
+7. [About](notebooks/07_about.ipynb): author contributions and reflections.
 
 `make all` saves executed copies in `build/executed/`, leaving sources unchanged.
 In JupyterLab, run these in order; each notebook uses saved inputs and works in
-a fresh kernel. Notebook 05 loads the primary contrast table from notebook 04.
-Later numbered report/About notebooks will be included automatically when added.
+a fresh kernel. Notebook 05 loads the primary contrast table from notebook 04,
+and notebooks 06–07 load only committed results. The last cell of the main
+report checks every quoted estimate against the saved tables and fails if they
+disagree.
+
+## Website, PDF, and Binder
+
+The website is rendered by Quarto from executed copies of the notebooks (see
+`src/berkeley_traffic/publish.py`), so rendering never modifies the sources.
+`_quarto.yml`, `index.qmd`, `reproduce.qmd`, and `styles.css` define the site.
+The main report is rendered to both HTML and PDF, and the PDF is linked from the
+site navigation. The [publish workflow](.github/workflows/publish.yml) rebuilds
+and deploys the site to GitHub Pages on every push to `main`; it requires the
+repository's Pages source to be set to GitHub Actions.
+
+The Binder badge above launches JupyterLab with the pinned environment and the
+package installed by [`postBuild`](postBuild), opened on the main report. Run
+the notebooks in numeric order there.
 
 The modeling input is `data/processed/tract_month_panel.parquet`; a CSV companion
 and `tract_month_panel_strict.parquet` are also provided. Reconciliation and
@@ -140,16 +178,43 @@ notebook 01 first. Use the installed project environment to avoid missing import
 | Location | Purpose |
 | --- | --- |
 | `src/berkeley_traffic/` | Documented, reusable preparation, model, bootstrap, sensitivity, and execution functions |
-| `notebooks/` | Data analysis notebooks; report and About notebooks will follow |
+| `notebooks/` | Analysis notebooks 01–05, the main report (06), and the About page (07) |
 | `tests/` | Unit and integration tests |
 | `data/raw/` | Frozen BPD source datasets and provenance |
 | `data/reference/` | Frozen geographic references and metadata |
 | `data/processed/` | Prepared events, cached matches, spatial tables, and monthly panels |
 | `outputs/audits/` | Coverage, exclusions, geographic quality, and count reconciliation |
 | `outputs/figures/`, `outputs/tables/` | Saved descriptive figures, model intervals, bootstrap draws, and sensitivity results |
-| `docs/` | Data contracts, methods, and supporting project documentation |
+| `docs/` | Data contracts, methods, artifact index, checklist, and the publication record |
+| `_quarto.yml`, `index.qmd`, `reproduce.qmd`, `styles.css` | Quarto website definition |
+| `.github/workflows/` | GitHub Pages build and deployment |
+| `postBuild` | Binder package installation |
 
-Notebook checkpoints, environments, caches, and temporary builds are ignored.
-Publication instructions and licenses for original code/content will be completed
-with the final report; source-publisher attribution and available terms are
-preserved in the raw/reference documentation.
+Notebook checkpoints, environments, caches, rendered sites, and temporary builds
+are ignored by Git.
+
+## Licensing
+
+Original code is released under the MIT License and original text, figures,
+tables, and documentation under CC BY 4.0; see [LICENSE](LICENSE). The frozen
+BPD datasets and the City of Berkeley and U.S. Census Bureau geographic
+references are redistributed unchanged for reproducibility under their
+publishers' terms, which the project licenses do not override; their provenance
+and the publisher's (absent) license text are recorded in
+[data/raw/README.md](data/raw/README.md) and
+[data/reference/README.md](data/reference/README.md).
+
+## Status
+
+Verified: tests, fresh-kernel execution of notebooks 01–07, byte-identical or
+floating-point-identical reproduction of all result tables, and local rendering
+of the website and PDF with all four author names. The
+[publication record](docs/publication-record.md) lists the commands, machines,
+and results, and the [requirements checklist](docs/requirements-checklist.md)
+tracks each deliverable.
+
+Still awaiting input: personal reflections from each member and team agreement
+on the contribution statements in the About notebook, the team's confirmation
+of the licensing choice, the `ai-documentation.txt` file (Suvan), and
+verification of the live GitHub Pages deployment and Binder launch after the
+publication branches are merged.
