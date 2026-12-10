@@ -43,6 +43,19 @@ def test_duplicate_and_infinite_counts_rejected():
         select_common_sample(panel)
 
 
+def test_common_sample_rejects_missing_keys_negative_counts_and_too_little_data():
+    panel = sample_panel()
+    with pytest.raises(ValueError, match='Missing tract or month'):
+        select_common_sample(panel.assign(month=panel.month.where(panel.index != 0)))
+    with pytest.raises(ValueError, match='nonnegative'):
+        select_common_sample(panel.assign(collision_count=-panel.collision_count))
+    with pytest.raises(ValueError, match='three tracts'):
+        select_common_sample(panel.query("tract_id != 'c'"))
+    one_eligible_month = panel.assign(primary_eligible=panel.month == '2024-01')
+    with pytest.raises(ValueError, match='two common periods'):
+        select_common_sample(one_eligible_month)
+
+
 def test_calendar_lag_does_not_bridge_gaps_or_cross_tracts():
     from berkeley_traffic.analysis_data import calendar_lag
     panel = sample_panel().drop(index=1)
