@@ -157,3 +157,12 @@ def test_download_feature_layer_rejects_missing_features(no_sleep):
     ])
     with pytest.raises(RuntimeError, match="Downloaded 2 features but the server listed 3"):
         sources.download_feature_layer(session, "https://example.test/0")
+
+
+def test_verify_command_exit_codes(monkeypatch, capsys):
+    assert sources.main([]) == 0
+    assert "checksum OK" in capsys.readouterr().out
+    # A changed file must make the command (and make data-verify) fail.
+    monkeypatch.setattr(sources, "verify_snapshots", lambda: {"stops": True, "calls": False})
+    assert sources.main([]) == 1
+    assert "calls: CHECKSUM MISMATCH" in capsys.readouterr().out
