@@ -1,0 +1,49 @@
+---
+title: "Reproduce the analysis"
+toc: true
+---
+
+Everything on this site is built from the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-1). The repository's README is the authoritative description of the commands; this page summarizes them.
+
+## Install
+
+Prerequisites are Git, Make, and Conda (for example [Miniforge](https://github.com/conda-forge/miniforge)).
+
+```sh
+git clone https://github.com/UCB-stat159-f26/final-project-2-team-1.git
+cd final-project-2-team-1
+make env
+conda activate berkeley-traffic
+```
+
+`make env` creates the pinned `berkeley-traffic` environment from `environment.yml`, or updates it if it already exists, and installs the `berkeley_traffic` package in editable mode.
+
+## Test, rebuild, and execute
+
+```sh
+make test      # unit, integration, and saved-artifact tests
+make data      # verify frozen inputs, then rebuild events, matches, audits, and panels offline
+make all       # execute notebooks 01-07 in order, each in a fresh kernel
+```
+
+Routine runs never download data: the three BPD snapshots and the geographic references are frozen in the repository with checksums that are verified before every build. The bootstrap uses 2,000 whole-tract replications per scenario with seed 1592026.
+
+## Render the website and the PDF
+
+[Quarto](https://quarto.org) renders the website from the notebooks, and the main report is additionally rendered to PDF through LaTeX.
+
+```sh
+make website            # execute the notebooks through Quarto and render the site into _site/
+make pdf                # render the main report to notebooks/06_main_report.pdf under _site/
+make publication-check  # tests, notebook execution, and a check that no build output is tracked
+```
+
+`make website` requires Quarto 1.7 or later on the PATH, and `make pdf` additionally requires a LaTeX engine; `quarto install tinytex` provides one without a system TeX installation. The published site is rebuilt and deployed by a GitHub Actions workflow on every push to `main`.
+
+## Run in the browser
+
+The [Binder](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-1/HEAD?urlpath=lab/tree/notebooks/06_main_report.ipynb) link starts a JupyterLab session with the pinned environment and the package installed, opened on the main report. Run the notebooks in numeric order there; the main report and About notebooks only read saved results and run in seconds.
+
+## Licensing
+
+Original code is released under the MIT License and original text, figures, and documentation under the Creative Commons Attribution 4.0 International License, as stated in the repository's `LICENSE` file. The BPD datasets and the City of Berkeley and U.S. Census Bureau geographic references are redistributed unchanged for reproducibility under their publishers' terms, which the project license does not override.

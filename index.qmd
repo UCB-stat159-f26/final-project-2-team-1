@@ -1,0 +1,24 @@
+---
+title: "Traffic stops and collisions in Berkeley"
+subtitle: "Does the stop–collision relationship differ between neighborhoods and within neighborhoods over time?"
+toc: false
+---
+
+**Ted Dodampegamage, Suvan Kapoor, James Wang, and Yiwei Zhao** · UC Berkeley STAT 159, Fall 2026
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-1/HEAD?urlpath=lab/tree/notebooks/06_main_report.ipynb)
+[![Report PDF](https://img.shields.io/badge/report-PDF-b31b1b)](notebooks/06_main_report.pdf)
+[![Source](https://img.shields.io/badge/GitHub-source-24292e)](https://github.com/UCB-stat159-f26/final-project-2-team-1)
+
+Neighborhoods of Berkeley that record many traffic stops also record many collisions. This project asks whether that pattern, which compares places with one another, also holds when the same place is compared with itself from month to month. Using frozen Berkeley Police Department Stop Data, Collision Data, and Calls for Service for January 2024 through December 2025, we count geographically matched events in 34 fixed Census tracts over 24 months and estimate the between-tract and within-tract associations in one model, so that their difference can be reported with an interval.
+
+The short answer is that the two comparisons disagree. Across tracts, each additional 100 recorded stops per month goes with about 13.6 more recorded collisions per month; within a tract, monthly changes in stops are associated with essentially no change in collisions, and the difference between the two associations stays positive under every sensitivity check we prespecified. These are associations among recorded counts without traffic-exposure data; they do not show that enforcement causes or prevents collisions.
+
+## Read the project
+
+- [**Main report**](notebooks/06_main_report.ipynb): the full narrative, with the data, models, results, and limitations. Also available as a [PDF](notebooks/06_main_report.pdf).
+- Supporting analyses, in execution order: [data audit](notebooks/01_data_audit.ipynb), [geographic panel](notebooks/02_geographic_panel.ipynb), [descriptive patterns](notebooks/03_descriptive_patterns.ipynb), [between and within associations](notebooks/04_between_within.ipynb), and [sensitivity analyses](notebooks/05_sensitivity.ipynb).
+- [**About**](notebooks/07_about.ipynb): author contributions and reflections.
+- [**Reproduce**](reproduce.qmd): how to install the environment, run the tests, rebuild the data and analysis, and render this site and the PDF.
+
+![Between and within associations with 95% whole-tract bootstrap intervals (collisions per month per 100 stops, 34 tracts, January 2024 to December 2025).](outputs/figures/association_intervals.png){fig-alt="Dot-and-interval chart: between slopes and both between-minus-within contrasts lie above zero, while within slopes straddle zero."}
