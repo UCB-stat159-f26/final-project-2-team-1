@@ -87,11 +87,46 @@ macOS environment will add them, as happened for earlier modules.
 
 ## Git workflow
 
-Branches, in sequence, each with pushes between increments once credentials
-were available: `publication/main-report` (report helpers, main report, About),
-`publication/site-and-pdf` (Quarto site, publish module and Make targets,
-Pages workflow), and `publication/binder-and-validation` (Binder, license,
-README, checklist, this record). Commits are authored as Yiwei Zhao.
+Branches, in sequence: `publication/main-report` (report helpers, main
+report, About; PR #9), `publication/site-and-pdf` (Quarto site, publish
+module and Make targets, Pages workflow; PR #10),
+`publication/binder-and-validation` (Binder, license, README, checklist,
+this record; PR #11), and `publication/fix-about-history` (PR #12, below).
+Each pull request was merged into `main` with a merge commit that preserves
+the individual commits, following the repository's earlier pattern. Commits
+are authored as Yiwei Zhao. The branches were pushed from the course
+JupyterHub using the course's scoped GitHub credentials; no teammate review
+of these pull requests occurred.
+
+## Deployment and Binder (observed December 9, 2026)
+
+- GitHub Pages: the repository's Pages source was changed from disabled to
+  "GitHub Actions" (Settings > Pages). The first `Publish website` run
+  (after PR #10) failed in `make website`: `actions/checkout` fetches one
+  commit, so the About notebook's Git-history cell found no merged pull
+  requests and raised on an empty table. PR #12 made that cell print a
+  pointer to GitHub when fewer than two commits are available and set
+  `fetch-depth: 0` in the workflow. The run for that merge (`3`) succeeded
+  in 2 m 17 s with both `build` and `deploy` jobs green.
+- Live site: <https://ucb-stat159-f26.github.io/final-project-2-team-1/>.
+  The landing page, the main report, all five analysis notebooks, the About
+  page, and the reproduction page load; navigation links resolve under the
+  repository subpath; no image is broken. On the live main report all four
+  author names appear, MathJax renders the 19 equation nodes, and the final
+  cell reports that all 14 quoted estimates match the saved tables. The About
+  page shows the merged pull request table (1–12) and the commit counts.
+- Live PDF: <https://ucb-stat159-f26.github.io/final-project-2-team-1/notebooks/06_main_report.pdf>
+  returns `application/pdf` (572 KB; 13 pages when rendered locally).
+- Binder: the first attempt built the full image (environment, package
+  install through `postBuild`, "berkeley_traffic installed for Binder") but
+  mybinder.org dropped the build event stream ("Unhandled error watching for
+  build events"), a service-side failure. The second launch of the badge URL
+  (`HEAD`) pushed the image and started JupyterLab on
+  `notebooks/06_main_report.ipynb` (BIDS federation member). Restart Kernel
+  and Run All Cells executed every cell of the main report without error,
+  ending with "All 14 quoted estimates and the quoted sample sizes match the
+  saved tables." Notebooks 01–05 were not re-executed on Binder in this
+  check.
 
 ## Unresolved requirements
 
@@ -99,9 +134,4 @@ README, checklist, this record). Commits are authored as Yiwei Zhao.
 - Team agreement on the contribution statements, and James's own account.
 - Team confirmation of the licensing choice recorded in `LICENSE`.
 - `ai-documentation.txt` (Suvan).
-- Live GitHub Pages deployment: requires the repository's Pages source to be
-  set to GitHub Actions and a push to `main`; the workflow run and the live
-  URL have not yet been observed.
-- Binder: an actual build and launch have not yet been observed; the badge
-  points at `HEAD` of the default branch.
-- HTML math rendering on the live site (MathJax from CDN).
+- Binder execution of notebooks 01–05 (only the main report was run there).

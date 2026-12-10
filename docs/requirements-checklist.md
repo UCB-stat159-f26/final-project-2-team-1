@@ -17,13 +17,13 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 - [x] Verify environment creation and updating from environment.yml. Evidence: real `make env` create and update runs with Miniforge conda 26.9.4 on macOS arm64 (Ted, `feat/data-snapshots`); updated analysis environment verified with pinned Matplotlib by Suvan.
 - [x] Make all executes every implemented numbered notebook in dependency order with fresh kernels. Evidence: notebooks 01–07 executed by `make all` on Linux x86-64 (`docs/publication-record.md`).
 - [x] Set seeds for stochastic work. Evidence: seed 1592026, 2,000 tract-bootstrap replications per scenario, saved diagnostics and analysis manifest.
-- [ ] Demonstrate meaningful commits, branches, and actual team collaboration. Status: incremental commits on `publication/main-report`, `publication/site-and-pdf`, and `publication/binder-and-validation` continue the branch/PR pattern; collaboration evidence beyond Suvan and Ted's commits is not in the repository.
+- [ ] Demonstrate meaningful commits, branches, and actual team collaboration. Status: incremental commits merged through PRs #9–#12 continue the branch/PR pattern; collaboration evidence beyond Suvan's and Ted's commits is not in the repository, and no PR was reviewed by a teammate.
 - [x] Complete README setup, testing, execution, automation, website, PDF, and Binder instructions.
 - [ ] State code/content licenses and preserve third-party data terms. Status: `LICENSE` states MIT for code, CC BY 4.0 for original content, and the publishers' terms for data; team confirmation of this choice is pending.
 - [x] Exclude checkpoints, caches, environments, and accidental files from Git. Verified tracked-file audit.
-- [ ] Verify Binder execution and display its badge in README and website. Status: badge and `postBuild` added; an actual Binder build/launch has not yet been observed.
+- [x] Verify Binder execution and display its badge in README and website. Evidence: badge in README and on the site; the badge URL built and launched JupyterLab on mybinder.org, and the main report ran end to end there (`docs/publication-record.md`).
 - [ ] ai-documentation.txt will be supplied by Suvan; no file was added during data-preparation completion.
-- [ ] Publish a Quarto-generated website on GitHub Pages. Status: site renders locally with all pages and the PDF; `.github/workflows/publish.yml` deploys on push to `main`; the live deployment has not yet been verified.
+- [x] Publish a Quarto-generated website on GitHub Pages. Evidence: <https://ucb-stat159-f26.github.io/final-project-2-team-1/> deployed by `.github/workflows/publish.yml` (run 3 succeeded); live pages and PDF checked (`docs/publication-record.md`).
 
 ## Project 2 feedback carried forward
 

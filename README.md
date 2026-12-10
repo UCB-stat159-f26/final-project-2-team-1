@@ -206,15 +206,16 @@ and the publisher's (absent) license text are recorded in
 
 ## Status
 
-Verified: tests, fresh-kernel execution of notebooks 01–07, byte-identical or
-floating-point-identical reproduction of all result tables, and local rendering
-of the website and PDF with all four author names. The
+Verified: tests, fresh-kernel execution of notebooks 01–07, floating-point
+reproduction of all result tables on Linux (byte-identical on macOS), and
+rendering of the website and PDF with all four author names. The
 [publication record](docs/publication-record.md) lists the commands, machines,
 and results, and the [requirements checklist](docs/requirements-checklist.md)
 tracks each deliverable.
 
+Also verified: the GitHub Pages deployment (live site and PDF linked above)
+and a Binder launch in which the main report ran end to end.
+
 Still awaiting input: personal reflections from each member and team agreement
 on the contribution statements in the About notebook, the team's confirmation
-of the licensing choice, the `ai-documentation.txt` file (Suvan), and
-verification of the live GitHub Pages deployment and Binder launch after the
-publication branches are merged.
+of the licensing choice, and the `ai-documentation.txt` file (Suvan).
