@@ -1,0 +1,76 @@
+# The website is rendered from executed copies of the notebooks that
+# `make website` stages under build/site (see berkeley_traffic.publish), so the
+# editable notebook sources are never modified by rendering. Execution is
+# therefore disabled here; rendering directly in the repository root produces
+# pages without outputs and leaves the sources untouched.
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+    - index.qmd
+    - notebooks/06_main_report.ipynb
+    - notebooks/01_data_audit.ipynb
+    - notebooks/02_geographic_panel.ipynb
+    - notebooks/03_descriptive_patterns.ipynb
+    - notebooks/04_between_within.ipynb
+    - notebooks/05_sensitivity.ipynb
+    - notebooks/07_about.ipynb
+    - reproduce.qmd
+  resources:
+    - outputs/figures/*.png
+
+execute:
+  enabled: false
+
+
+website:
+  title: "Traffic stops and collisions in Berkeley"
+  description: "Between-neighborhood and within-neighborhood associations between recorded traffic stops and collisions, UC Berkeley STAT 159 final project."
+  site-url: https://ucb-stat159-f26.github.io/final-project-2-team-1/
+  repo-url: https://github.com/UCB-stat159-f26/final-project-2-team-1
+  repo-actions: [source]
+  page-navigation: true
+  navbar:
+    left:
+      - text: "Main report"
+        href: notebooks/06_main_report.ipynb
+      - text: "Analyses"
+        menu:
+          - text: "1. Data audit"
+            href: notebooks/01_data_audit.ipynb
+          - text: "2. Geographic panel"
+            href: notebooks/02_geographic_panel.ipynb
+          - text: "3. Descriptive patterns"
+            href: notebooks/03_descriptive_patterns.ipynb
+          - text: "4. Between and within associations"
+            href: notebooks/04_between_within.ipynb
+          - text: "5. Sensitivity analyses"
+            href: notebooks/05_sensitivity.ipynb
+      - text: "About"
+        href: notebooks/07_about.ipynb
+      - text: "Reproduce"
+        href: reproduce.qmd
+    right:
+      - text: "PDF"
+        href: notebooks/06_main_report.pdf
+      - icon: github
+        href: https://github.com/UCB-stat159-f26/final-project-2-team-1
+  sidebar: false
+  page-footer:
+    left: "Ted Dodampegamage, Suvan Kapoor, James Wang, and Yiwei Zhao · UC Berkeley STAT 159, Fall 2026"
+    right: "Data: Berkeley Police Department Transparency Hub"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    code-tools: false
+    fig-responsive: true
+    df-print: paged
+    link-external-newwindow: true
+    grid:
+      body-width: 860px

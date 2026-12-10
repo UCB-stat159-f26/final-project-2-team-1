@@ -1,0 +1,10 @@
+/* Let wide result tables and figure outputs scroll sideways on narrow
+   screens instead of being clipped. */
+.cell-output-display,
+.cell-output-markdown {
+  overflow-x: auto;
+}
+.cell-output-display table,
+.cell-output-markdown table {
+  width: 100%;
+}
