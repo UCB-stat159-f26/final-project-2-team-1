@@ -52,7 +52,9 @@
     "src/berkeley_traffic/models.py": "50ae58a4e0ba62edb9068169a021324eb4ce0f4d63675f026077ff552134ff57",
     "src/berkeley_traffic/panel.py": "360d9a8210da2f16796e45960c3784bc40df0e1815f6a6892ff0f6ffa752e22b",
     "src/berkeley_traffic/plotting.py": "1f4c658c571d46f3689b7e6d8e1131ef15536e7cda5bdda386b474baa1359318",
+    "src/berkeley_traffic/publish.py": "da99a0f8a7ea9578e06b56986c737cce95c6ea89196d95d7849a3c446c5b9cf0",
     "src/berkeley_traffic/references.py": "4815f07dab86a6e80c53d24fdfa01e85d8d6c06db3213ceb7261cf1deaa511ca",
+    "src/berkeley_traffic/report.py": "902645198a742c82b0a510425ad4b9fde53688746237ccb6747f398824c71196",
     "src/berkeley_traffic/sensitivity.py": "4617dc61895ac845a6d4a9d98978707f7f449bb7acbc32974d4f445f91793458",
     "src/berkeley_traffic/sources.py": "b864aef7424e37aac5cae7810c827fac01b8830e09fa9ad99789e9daa246c569"
   },
