@@ -8,8 +8,9 @@ run, where, and what was observed. Items not observed are listed as unresolved.
 
 `main` was at `cb69c47` (merge of PR #8), with no newer team commits, no open
 pull requests, and no uncommitted work. Notebooks 01–05, the package, tests,
-saved tables, figures, and manifests were as described in
-`docs/handoffs/03-james.md`.
+saved tables, figures, and manifests were complete. The methods and saved
+outputs are documented in `docs/data-contract.md`, `docs/geographic-method.md`,
+and `docs/analysis-artifacts.md`.
 
 ## Environment used
 
@@ -47,7 +48,22 @@ polygon). The regenerated Parquet, GeoJSON, CSV, and PNG files were nonetheless
 not byte-identical to the committed macOS-built files, so the two manifests
 would record different hashes on this platform. The regenerated files were
 discarded and the committed artifacts kept; no analysis result changed.
-Reproduction on macOS arm64 was byte-identical per `docs/handoffs/03-james.md`.
+Earlier checks on macOS arm64 used Python 3.12.8 and Miniforge Conda 26.9.4.
+Real environment creation and updating succeeded. After data preparation,
+38 tests and notebooks 01–02 passed with an empty tracked-file diff. After
+the analysis phase, 54 tests and notebooks 01–05 passed; analysis tables,
+bootstrap draws and figures reproduced byte for byte. The primary bootstrap
+took 3.55 seconds and the four sensitivity scenarios took 10.53 seconds.
+These are historical verification results, not current test counts or runtime
+guarantees.
+
+James's follow-up work in PRs #15–#17 added sample, temporal-boundary and plot
+tests, descriptive summaries, a between-tract regression figure, and complete
+analysis-module provenance. With Python 3.12.8 and pinned PyPI packages,
+73 tests and notebooks 01–07 passed. Processed data contents were unchanged;
+model/bootstrap differences from Conda outputs were at most 1e-12, and
+repeated runs in that environment were identical. The committed Conda outputs
+were retained. These checks did not repeat Conda environment creation.
 
 ### Visual inspection of the rendered report
 
@@ -81,9 +97,8 @@ the generated markup and must be confirmed on the live site.
 - README and `docs/requirements-checklist.md` updates.
 
 `src/berkeley_traffic/build.py` was left unchanged so that the committed data
-and analysis manifests, which hash that file, remain valid. The manifests do
-not yet list `report.py` or `publish.py`; the next `make all` on the team's
-macOS environment will add them, as happened for earlier modules.
+and analysis manifests, which hash that file, remain valid. The analysis manifest now lists
+`report.py` and `publish.py` following the provenance update in PR #17.
 
 ## Git workflow
 

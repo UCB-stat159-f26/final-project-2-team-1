@@ -20,4 +20,4 @@ Different IDs at the same date/location are retained, not heuristically collapse
 Only event IDs, timestamps, locations, and call source/type labels needed for the
 audit are retained. Public/non-collision call eligibility is unknown: literal
 labels do not establish a complete classification. Use total calls for the
-planned demand analysis, disclose overlap, and do not claim a verified subset.
+demand analysis, disclose overlap, and do not claim a verified subset.

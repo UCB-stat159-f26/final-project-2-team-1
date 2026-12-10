@@ -1,3 +1,10 @@
 # Analysis outputs
 
-Save reusable figures in `figures/`, model and summary tables in `tables/`, and data-quality reports in `audits/`. Artifacts must be reproducible from frozen inputs. These directories are initially empty. Temporary executed notebooks and publication builds belong in ignored `build/` and `_site/` directories.
+`figures/` contains reusable plots, `tables/` contains model results and summary
+tables, and `audits/` contains data-quality reports, bootstrap diagnostics, and
+analysis provenance. These artifacts are generated from the frozen inputs by
+`make all`.
+
+See the [artifact index](../docs/analysis-artifacts.md) for file descriptions,
+captions, units, and interpretation limits. Temporary executed notebooks and
+publication builds belong in the ignored `build/` and `_site/` directories.
