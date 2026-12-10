@@ -171,3 +171,9 @@ def test_verify_command_exit_codes(monkeypatch, capsys):
 def test_load_snapshot_rejects_unknown_name():
     with pytest.raises(KeyError):
         sources.load_snapshot("arrests")
+
+
+def test_verify_command_fails_when_source_missing_from_manifest(monkeypatch, capsys):
+    monkeypatch.setattr(sources, "verify_snapshots", lambda: {"stops": True, "calls": True})
+    assert sources.main([]) == 1
+    assert "collisions: MISSING FROM MANIFEST" in capsys.readouterr().out

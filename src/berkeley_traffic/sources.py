@@ -335,7 +335,11 @@ def main(argv: list[str] | None = None) -> int:
     results = verify_snapshots()
     for name, ok in results.items():
         print(f"{name}: {'checksum OK' if ok else 'CHECKSUM MISMATCH'}")
-    return 0 if all(results.values()) else 1
+    # A registered source absent from the manifest must also fail.
+    missing = [name for name in SOURCES if name not in results]
+    for name in missing:
+        print(f"{name}: MISSING FROM MANIFEST")
+    return 0 if all(results.values()) and not missing else 1
 
 
 if __name__ == "__main__":
