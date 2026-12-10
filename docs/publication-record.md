@@ -146,7 +146,7 @@ of these pull requests occurred.
 
 ## Unresolved requirements
 
-- Personal reflections from Ted, Suvan, and Yiwei, in their own words.
+- Personal reflections from Ted and Yiwei, in their own words.
 - Team agreement on the contribution statements.
 - Team confirmation of the licensing choice recorded in `LICENSE`.
 - `ai-documentation.txt` (Suvan).
