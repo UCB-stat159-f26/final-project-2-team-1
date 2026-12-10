@@ -16,7 +16,7 @@
     "data/raw/manifest.json": "4babbb27c5450ad6e1d32565e95a643404b324a27b738dd952aa26ce543dedfc",
     "data/reference/manifest.json": "5a7942d767377975e6eb6377089a92b0aac4f20bd80fdb4de824fab96d1b8640",
     "environment.yml": "0bd0b76c53a4ac580dc0929fbdd6c469081104a0e03a9d404718bc581a2f6bff",
-    "notebooks/03_descriptive_patterns.ipynb": "9b88b1f56a96a2a02e83587aacad5123080e5888c4ed63205216f7c531cd70c3",
+    "notebooks/03_descriptive_patterns.ipynb": "f145f211d5b878808617a6904ce4b023d08b23c998182a6817707489a0bb0347",
     "notebooks/04_between_within.ipynb": "0b8646a66d48d17554bc4bdd3aedb874aeebd2c147579eeb0678b616c2ad60ad",
     "notebooks/05_sensitivity.ipynb": "6eb26616ffd6126944b35d29fdd805f218cf5f610256bbd6c3f85cb8dc214a2d",
     "outputs/audits/bootstrap_diagnostics.csv": "99364d9355a2fa65a400c8796061fab70881c1d53e9ca7d611f0d3f99ecb2176",
