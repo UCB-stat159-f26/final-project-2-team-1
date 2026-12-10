@@ -1,0 +1,16 @@
+We used AI coding assistants to help plan, implement, debug, and review this project. AI assistance included code generation, documentation, and drafting parts of the written report.
+
+Project organization and Git workflow:
+AI helped turn the instructions into a project plan. It assisted with the repository structure, environment configuration, and checklist. It also helped us create focused branches.
+
+Data preparation:
+AI assisted with code for retrieving and freezing the BPD datasets, checking source schemas and reporting coverage, reconciling event identifiers, and recording exclusions. It also helped implement geographic matching, location-uncertainty flags, and the primary and strict tract-month panels. These steps used the source datasets and geographic references recorded in the repository.
+
+Statistical analysis
+AI helped implement the descriptive figures, between-tract and within-tract models, calls-adjusted models, and whole-tract bootstrap. It also assisted with quarterly aggregation, strict-geography comparisons, leave-one-tract-out checks, and calendar-aware lagged-stop analysis. AI generated supporting functions, tests, result tables, and provenance records.
+
+Writing and publication
+AI assisted with drafting and editing notebook explanations, the main report, README, artifact documentation, and contribution descriptions. It also helped configure the Quarto website and GitHub Pages workflow.
+
+Testing and review:
+AI helped write and run tests, execute notebooks and compare reproduced outputs with saved results. 
