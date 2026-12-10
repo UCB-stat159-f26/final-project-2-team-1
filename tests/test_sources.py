@@ -134,3 +134,26 @@ def test_request_json_raises_error_inside_ok_reply(no_sleep):
     with pytest.raises(RuntimeError, match="ArcGIS error"):
         sources._request_json(session, "https://example.test", {"f": "json"})
     assert len(session.calls) == 5
+
+
+def _feature(object_id):
+    return {"type": "Feature", "id": object_id, "properties": {}, "geometry": None}
+
+
+def test_download_feature_layer_sorts_complete_download(no_sleep):
+    session = _FakeSession([
+        _FakeResponse({"objectIds": [2, 1]}),
+        _FakeResponse({"features": [_feature(2), _feature(1)]}),
+    ])
+    data, reported = sources.download_feature_layer(session, "https://example.test/0")
+    assert reported == 2
+    assert [f["id"] for f in json.loads(data)["features"]] == [1, 2]
+
+
+def test_download_feature_layer_rejects_missing_features(no_sleep):
+    session = _FakeSession([
+        _FakeResponse({"objectIds": [1, 2, 3]}),
+        _FakeResponse({"features": [_feature(1), _feature(2)]}),
+    ])
+    with pytest.raises(RuntimeError, match="Downloaded 2 features but the server listed 3"):
+        sources.download_feature_layer(session, "https://example.test/0")
