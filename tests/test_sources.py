@@ -1,4 +1,10 @@
-"""Tests for snapshot freezing and verification helpers."""
+"""Tests for sources.py.
+
+- Checksums and repeatable gzip output.
+- Record counting for CSV and GeoJSON.
+- Snapshot verification: matching, changed and missing files.
+- The committed snapshots and how they load.
+"""
 
 import gzip
 import json
@@ -9,7 +15,7 @@ from berkeley_traffic import sources
 
 
 def test_sha256_bytes_known_value():
-    # SHA-256 of the empty string is a published constant.
+    # Known SHA-256 of an empty input.
     assert sources.sha256_bytes(b"") == (
         "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     )
@@ -69,7 +75,7 @@ def test_verify_snapshots_requires_file(tmp_path):
 
 
 def test_frozen_repository_snapshots_match_manifest():
-    """Integration check: the committed inputs are the registered inputs."""
+    """Committed snapshots match the manifest."""
     results = sources.verify_snapshots()
     assert set(results) == set(sources.SOURCES)
     assert all(results.values())
