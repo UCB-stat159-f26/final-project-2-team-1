@@ -1,0 +1,7 @@
+#!/bin/bash
+# Binder post-build step: install the project package into the environment
+# that repo2docker created from environment.yml, so the notebooks can import
+# berkeley_traffic. Mirrors the install step of `make env`.
+set -euo pipefail
+python -m pip install --no-deps --no-build-isolation -e .
+python -c "import berkeley_traffic; print('berkeley_traffic installed for Binder')"
