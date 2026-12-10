@@ -166,3 +166,8 @@ def test_verify_command_exit_codes(monkeypatch, capsys):
     monkeypatch.setattr(sources, "verify_snapshots", lambda: {"stops": True, "calls": False})
     assert sources.main([]) == 1
     assert "calls: CHECKSUM MISMATCH" in capsys.readouterr().out
+
+
+def test_load_snapshot_rejects_unknown_name():
+    with pytest.raises(KeyError):
+        sources.load_snapshot("arrests")
