@@ -1,10 +1,11 @@
-"""Screen frozen snapshots for apparent gaps, without asserting completeness.
+"""Screen the frozen snapshots for months that look like reporting gaps.
 
-Observed dates and counts cannot establish that BPD reported every event.
-``screen_pass`` means the month lies inside the observed span, exceeds the
-volume screen, and has no run of more than seven days without observations.
-``reporting_complete`` remains unknown pending independent source evidence.
-These are review flags; genuine declines must not be relabeled reporting gaps.
+- Dates and counts alone cannot prove BPD reported every event.
+- ``screen_pass``: the month is inside the source's date span, has enough
+  records, and has no run of more than 7 days without records.
+- ``reporting_complete`` stays ``unknown`` without outside evidence.
+- These are review flags; a real drop in activity must not be relabeled
+  as a reporting gap.
 """
 
 from __future__ import annotations
@@ -33,25 +34,13 @@ REQUIRED_COLUMNS: dict[str, list[str]] = {
 
 
 def validate_schema(frame: pd.DataFrame, source: str) -> None:
-    """Check that a snapshot contains every column the project relies on.
+    """Check that a snapshot has every column the project uses.
 
-    Parameters
-    ----------
-    frame : pandas.DataFrame
-        Snapshot as returned by :func:`berkeley_traffic.sources.load_snapshot`.
-    source : str
-        Source key (``"stops"``, ``"collisions"``, or ``"calls"``).
-
-    Returns
-    -------
-    None
-
-    Raises
-    ------
-    KeyError
-        If ``source`` has no registered schema.
-    ValueError
-        If any required column is missing; the message lists them all.
+    - ``frame`` (DataFrame): snapshot from ``sources.load_snapshot``.
+    - ``source`` (str): ``"stops"``, ``"collisions"`` or ``"calls"``.
+    - Returns None.
+    - Raises ``KeyError`` for an unknown source and ``ValueError`` listing
+      every missing column.
     """
     missing = [column for column in REQUIRED_COLUMNS[source] if column not in frame.columns]
     if missing:
@@ -59,28 +48,17 @@ def validate_schema(frame: pd.DataFrame, source: str) -> None:
 
 
 def parse_event_times(frame: pd.DataFrame, source: str) -> pd.Series:
-    """Return each record's event time as a naive Pacific local timestamp.
+    """Return each record's event time in Pacific local time (no time zone attached).
 
-    Parameters
-    ----------
-    frame : pandas.DataFrame
-        Snapshot with the source's required columns.
-    source : str
-        ``"stops"`` combines ``StopDate`` (MM/DD/YYYY) and ``StopTime``
-        (HH:MM); ``"collisions"`` combines ``Date`` and ``Time``, which are
-        already local; ``"calls"`` converts ``CreateDatetime`` (with UTC
-        offset) to America/Los_Angeles.
-
-    Returns
-    -------
-    pandas.Series
-        ``datetime64[ns]`` values aligned to ``frame.index``; unparseable or
-        missing values become ``NaT`` rather than raising.
-
-    Raises
-    ------
-    KeyError
-        If ``source`` is not recognized.
+    - ``frame`` (DataFrame): snapshot with the source's required columns.
+    - ``source`` (str):
+      - ``"stops"``: joins ``StopDate`` (MM/DD/YYYY) and ``StopTime`` (HH:MM).
+      - ``"collisions"``: joins ``Date`` and ``Time`` (already local).
+      - ``"calls"``: converts ``CreateDatetime`` (has a UTC offset) to
+        America/Los_Angeles.
+    - Returns (Series): timestamps aligned to ``frame.index``; bad or missing
+      values become ``NaT`` instead of raising.
+    - Raises ``KeyError`` for an unknown source.
     """
     if source == "stops":
         text = frame["StopDate"].fillna("") + " " + frame["StopTime"].fillna("")
@@ -101,31 +79,18 @@ def assess_monthly_coverage(
     end: str = STUDY_END,
     min_share: float = 0.5,
 ) -> pd.DataFrame:
-    """Screen monthly record patterns for apparent gaps.
+    """Flag study months whose record pattern looks like a gap.
 
-    Parameters
-    ----------
-    times : pandas.Series
-        Event timestamps for every record of one source (``NaT`` allowed and
-        ignored). Records outside the window still define the source's span.
-    start, end : str
-        First and last study months, ``YYYY-MM``, inclusive.
-    min_share : float, optional
-        Minimum ratio of a month's records to the window's median monthly
-        count for the month to pass the volume screen.
-
-    Returns
-    -------
-    pandas.DataFrame
-        One row per study month with columns ``month`` (``YYYY-MM``),
-        ``records`` (int; 0 when no records), ``share_of_median`` (float),
-        ``within_span`` (bool), ``screen_pass`` (bool), ``max_empty_days``
-        (int), ``reporting_complete`` (unknown), and a screening reason.
-
-    Raises
-    ------
-    ValueError
-        If ``times`` has no valid timestamps or ``start`` is after ``end``.
+    - ``times`` (Series): event times for one source; ``NaT`` is ignored, and
+      records outside the window still set the source's date span.
+    - ``start``, ``end`` (str): first and last study months, ``YYYY-MM``.
+    - ``min_share`` (float): minimum share of the window's median monthly
+      count needed to pass the volume check (default 0.5).
+    - Returns (DataFrame), one row per month: ``month``, ``records`` (0 if
+      none), ``share_of_median``, ``within_span``, ``screen_pass``,
+      ``max_empty_days``, ``reporting_complete`` (``unknown``) and ``reason``.
+    - Raises ``ValueError`` if ``min_share`` is not in (0, 1], there are no
+      valid times, or the window is empty.
     """
     if not 0 < min_share <= 1:
         raise ValueError("min_share must be in (0, 1].")
@@ -172,19 +137,12 @@ def assess_monthly_coverage(
 
 
 def build_coverage_audit(start: str = STUDY_START, end: str = STUDY_END) -> pd.DataFrame:
-    """Validate each frozen source's schema and assess its monthly coverage.
+    """Check every source's columns and screen its study months.
 
-    Parameters
-    ----------
-    start, end : str
-        Study window, ``YYYY-MM``, inclusive.
-
-    Returns
-    -------
-    pandas.DataFrame
-        Rows of :func:`assess_monthly_coverage` for every source, with a
-        leading ``source`` column plus the source's first and last valid
-        event dates and its count of records without a valid time.
+    - ``start``, ``end`` (str): study window, ``YYYY-MM``, inclusive.
+    - Returns (DataFrame): ``assess_monthly_coverage`` rows for all sources,
+      plus ``source``, each source's first and last valid dates, and its
+      count of records without a valid time.
     """
     tables = []
     for source in ("stops", "collisions", "calls"):
@@ -201,7 +159,7 @@ def build_coverage_audit(start: str = STUDY_START, end: str = STUDY_END) -> pd.D
 
 
 def main() -> int:
-    """Write the coverage audit and print a per-source summary."""
+    """Write the coverage audit CSV and print a summary per source."""
     audit = build_coverage_audit()
     COVERAGE_AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     audit.to_csv(COVERAGE_AUDIT_PATH, index=False)

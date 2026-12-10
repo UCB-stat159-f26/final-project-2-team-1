@@ -47,7 +47,7 @@
     "src/berkeley_traffic/analysis_provenance.py": "c6033d7dc3f61db9d770938c91b597565ad1b09a22b4ff8478eb95e7a4604d2e",
     "src/berkeley_traffic/bootstrap.py": "1a98acf1ec5e1b42dbc209bab11319c1f6b794900b79bf8f291f07f7b104c218",
     "src/berkeley_traffic/build.py": "d411a079f10c1b58b7960c9c2514e980ea810a60c65540e7616fac4a73c3f107",
-    "src/berkeley_traffic/coverage.py": "05c9ddaea69e7b1b077c04f5b06cc7f733982f947f3ce826b0a0671d1c956793",
+    "src/berkeley_traffic/coverage.py": "b4c54f6e2bb6780f24709761c871b56b3f4ebf209115acd03b70ba9c37a87621",
     "src/berkeley_traffic/events.py": "cb971bd1e1c02838c2003c4003af369ac60f7ffbe6eeee8672bdc7f739b462ca",
     "src/berkeley_traffic/geography.py": "ef307d5dd0262017c3ea10df72f26966938cb61c79c109117afa4fefc025df87",
     "src/berkeley_traffic/models.py": "50ae58a4e0ba62edb9068169a021324eb4ce0f4d63675f026077ff552134ff57",
