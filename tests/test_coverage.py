@@ -1,4 +1,11 @@
-"""Tests for schema validation, time parsing, and monthly coverage flags."""
+"""Tests for coverage.py.
+
+- Required-column checks.
+- Time parsing, including UTC offsets and bad dates.
+- Monthly screen: missing, partial, out-of-range, low-volume and
+  half-empty months fail; passing never claims complete reporting.
+- The committed snapshots pass for all 24 study months.
+"""
 
 import pandas as pd
 import pytest
@@ -32,7 +39,7 @@ def test_parse_call_times_converts_offsets_to_pacific():
     frame = pd.DataFrame({"CreateDatetime": ["2024-07-01 00:30:00-07:00", "2024-07-01 08:30:00+00:00", None]})
     times = coverage.parse_event_times(frame, "calls")
     assert times.iloc[0] == pd.Timestamp("2024-07-01 00:30")
-    # 08:30 UTC is 01:30 Pacific daylight time on the same day.
+    # 08:30 UTC = 01:30 Pacific (daylight time).
     assert times.iloc[1] == pd.Timestamp("2024-07-01 01:30")
     assert pd.isna(times.iloc[2])
 
@@ -74,7 +81,7 @@ def test_coverage_requires_valid_times():
 
 
 def test_frozen_sources_cover_study_window():
-    """Integration check on the committed snapshots."""
+    """Committed snapshots pass the screen for every study month."""
     audit = coverage.build_coverage_audit()
     assert set(audit["source"]) == {"stops", "collisions", "calls"}
     assert len(audit) == 3 * 24
