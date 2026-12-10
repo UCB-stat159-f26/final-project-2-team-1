@@ -24,6 +24,18 @@ convention: observed monthly stops range from 0 to 66, so a 100-stop change
 would extrapolate beyond the monthly data. Coefficients divided by 100 express
 the same fitted association per one event.
 
+| `specification` | Outcome | Predictors | Fixed effects | Rows |
+| --- | --- | --- | --- | --- |
+| `between` | Tract mean of monthly collisions | Intercept; tract mean of monthly stops / 100 | None | 34 tract means |
+| `within_fe` | Monthly collisions | Monthly stops / 100 | Tract and calendar year-month | 816 tract-months |
+| `joint` | Monthly collisions | Intercept; tract mean stops / 100; monthly stops minus tract mean / 100 | Calendar year-month only | 816 tract-months |
+| `joint_calls` | Monthly collisions | `joint` terms plus tract mean total calls / 100 and monthly calls minus tract mean / 100 | Calendar year-month only | 816 tract-months |
+
+Sensitivity scenarios refit the same four specifications on their own samples:
+quarterly sums with calendar year-quarter effects, the strict panel, and the
+prior-month stop lag (or concurrent stops on the same lagged rows). Tract means
+and deviations are recomputed on each sample.
+
 Each scenario uses 2,000 whole-tract bootstrap draws, seed 1592026. Repeated
 tracts are separate copies, implemented by equivalent multiplicity-weighted
 OLS and tested against explicit resampling. Draws are paired across models;
@@ -49,20 +61,26 @@ are not captured by this bootstrap.
 
 ## Tables
 
-| Path under `outputs/tables/` | Contents |
-| --- | --- |
-| `analysis_sample.csv` | Primary eligibility, exclusions, number of tracts/months, date window, and coverage assumption. |
-| `monthly_counts.csv` | Monthly sums for each of the three datasets. |
-| `tract_summary.csv` | Tract-level means, temporal standard deviations, minima/maxima, and zero shares. |
-| `model_results.csv` | All primary slopes and direct contrasts, intervals, units, sample sizes, seed, attempted/successful/failed draws. `n_observations=34` for between-only OLS; its underlying `n_panel_observations=816`. |
-| `model_contrasts.csv` | Primary joint between-minus-within comparisons, with/without calls. |
-| `bootstrap_replicates.parquet` | Each primary replicate's coefficients and paired contrasts. |
-| `sensitivity_results.csv` | All sensitivity coefficients/intervals, with scenario, outcome and exposure periods. |
-| `sensitivity_contrasts.csv` | Direct comparisons extracted from the sensitivity table. |
-| `sensitivity_samples.csv` | Scenario-specific periods, sample sizes, and current-period event totals. In lag models the `stops` total describes current-period records, not lagged exposure. |
-| `sensitivity_bootstrap_replicates.parquet` | All sensitivity replicate coefficients and direct contrasts. |
-| `leave_one_tract_out.csv` | Both joint-model coefficients and contrasts with each omitted GEOID identified. |
-| `leave_one_tract_out_ranges.csv` | Minimum and maximum omission estimates; these ranges are not confidence intervals. |
+| Path under `outputs/tables/` | Contents | Interpretation limit |
+| --- | --- | --- |
+| `analysis_sample.csv` | Primary eligibility, exclusions, number of tracts/months, date window, and coverage assumption. | Eligibility rests on the snapshot-activity screen, not verified complete reporting. |
+| `monthly_counts.csv` | Monthly sums for each of the three datasets. | Sums of geographically matched records; 17–20% of calls are unassigned in each month. |
+| `tract_summary.csv` | Tract-level means, temporal standard deviations, minima/maxima, and zero shares. | Descriptive only; high-count tracts are retained. Read `tract_id` as a string to keep leading zeros. |
+| `model_results.csv` | All primary slopes and direct contrasts, intervals, units, sample sizes, seed, attempted/successful/failed draws. `n_observations=34` for between-only OLS; its underlying `n_panel_observations=816`. | Associations in recorded counts; `period` in `units` is a calendar month. Not causal effects or exposure-adjusted risk. |
+| `model_contrasts.csv` | Primary joint between-minus-within comparisons, with/without calls. | The direct answer to the research question; total calls overlap with stops and collisions, so the adjusted contrast is not a confounding correction. |
+| `bootstrap_replicates.parquet` | Each primary replicate's coefficients and paired contrasts. | Spread reflects tract resampling only, not geographic matching, reporting, or spatial dependence. |
+| `sensitivity_results.csv` | All sensitivity coefficients/intervals, with scenario, outcome and exposure periods. | Quarterly rows are in quarterly units; prior-month rows are exploratory. |
+| `sensitivity_contrasts.csv` | Direct comparisons extracted from the sensitivity table. | Compare directions across scenarios; differences between scenario contrasts are not tested. |
+| `sensitivity_samples.csv` | Scenario-specific periods, sample sizes, and current-period event totals. | In lag models the `stops` total describes current-period records, not lagged exposure. |
+| `sensitivity_bootstrap_replicates.parquet` | All sensitivity replicate coefficients and direct contrasts. | Same limits as the primary replicates. |
+| `leave_one_tract_out.csv` | Both joint-model coefficients and contrasts with each omitted GEOID identified. | Influence diagnostics, not uncertainty. Read `omitted_tract` as a string. |
+| `leave_one_tract_out_ranges.csv` | Minimum and maximum omission estimates. | These ranges are not confidence intervals. |
+
+Notebook 03 also displays, without saving separate files, the monthly
+assignment-share range by source with a check that panel totals equal the
+reconciliation audit, pooled tract-month distributions and zero shares, the
+five tracts with the most events of each type, and correlations of total calls
+with stops and collisions across tract means and within tracts.
 
 `outputs/audits/bootstrap_diagnostics.csv` and
 `outputs/audits/sensitivity_bootstrap_diagnostics.csv` record every attempted
