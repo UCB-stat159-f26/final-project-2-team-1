@@ -127,7 +127,6 @@ def _request_json(session: requests.Session, url: str, data: dict | None = None)
             if attempt == 4:
                 raise
             time.sleep(2 * (attempt + 1))
-    raise AssertionError("unreachable")
 
 
 def fetch_item_metadata(session: requests.Session, item_id: str) -> dict:
