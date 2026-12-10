@@ -80,7 +80,8 @@ audit found no notebook checkpoints, environments, caches, or build outputs.
 James Wang checked the merged analysis against the assigned scope after the
 publication work and added follow-up commits with his own Git identity on
 `analysis/descriptive-patterns`, `analysis/between-within`, and
-`analysis/robustness`. These branches await review; no merge is implied.
+`analysis/robustness`, merged through pull requests #15, #16, and #17
+without teammate review.
 
 The analysis manifest had been written before `report.py` and `publish.py`
 existed, so executing notebook 05 from a clean `main` changed a tracked file.
