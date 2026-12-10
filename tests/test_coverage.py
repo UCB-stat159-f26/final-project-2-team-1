@@ -110,3 +110,22 @@ def test_parse_collision_times_combines_local_date_and_time():
     # Collision dates and times are already Pacific local; no conversion.
     assert times.iloc[0] == pd.Timestamp("2024-03-10 02:30:00")
     assert pd.isna(times.iloc[1])
+
+
+@pytest.mark.parametrize("min_share", [0, -0.1, 1.5])
+def test_coverage_rejects_invalid_min_share(min_share):
+    with pytest.raises(ValueError, match="min_share"):
+        coverage.assess_monthly_coverage(_daily("2024-01-01", "2024-01-31"), "2024-01", "2024-01", min_share)
+
+
+def test_coverage_rejects_empty_window():
+    with pytest.raises(ValueError, match="Empty study window"):
+        coverage.assess_monthly_coverage(_daily("2024-01-01", "2024-03-31"), "2024-03", "2024-01")
+
+
+def test_unknown_source_names_raise_key_error():
+    frame = pd.DataFrame({"a": [1]})
+    with pytest.raises(KeyError):
+        coverage.validate_schema(frame, "arrests")
+    with pytest.raises(KeyError):
+        coverage.parse_event_times(frame, "arrests")
