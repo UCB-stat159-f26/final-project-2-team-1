@@ -102,3 +102,11 @@ def test_passing_screen_never_asserts_reporting_completeness():
     table = coverage.assess_monthly_coverage(_daily("2024-01-01", "2024-03-31"), "2024-01", "2024-03")
     assert table["screen_pass"].all()
     assert table["reporting_complete"].eq("unknown").all()
+
+
+def test_parse_collision_times_combines_local_date_and_time():
+    frame = pd.DataFrame({"Date": ["2024-03-10", None], "Time": ["02:30:00", "12:00:00"]})
+    times = coverage.parse_event_times(frame, "collisions")
+    # Collision dates and times are already Pacific local; no conversion.
+    assert times.iloc[0] == pd.Timestamp("2024-03-10 02:30:00")
+    assert pd.isna(times.iloc[1])
