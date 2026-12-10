@@ -12,12 +12,12 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 - [x] Complete analysis notebooks 01–05 and saved figures/tables. Evidence: successful five-notebook fresh-kernel `make all`; `docs/analysis-artifacts.md`.
 - [x] Provide one main report notebook with no significant computation. Evidence: `notebooks/06_main_report.ipynb` loads saved tables and figures through `berkeley_traffic.report`; its last cell verifies every quoted value; rendered to HTML and PDF from the same source (`docs/publication-record.md`).
 - [x] Explain data assumptions, statistical justification, and limitations in notebooks 03–05 and `docs/analysis-artifacts.md`, carried into the main report's data, model, and limitations sections.
-- [ ] Include actual contributions agreed upon by all members in an About notebook. Status: `notebooks/07_about.ipynb` drafts statements from repository evidence; James's statement and all-member agreement are pending.
-- [ ] Include a personal reflection from every member in that notebook. Status: all four reflections are marked as awaiting the members' own words.
+- [ ] Include actual contributions agreed upon by all members in an About notebook. Status: `notebooks/07_about.ipynb` states each member's contributions from repository evidence, including James's follow-up pull requests #15–#17; all-member agreement is pending.
+- [ ] Include a personal reflection from every member in that notebook. Status: James's reflection is included; Ted's, Suvan's, and Yiwei's are marked as awaiting their own words.
 - [x] Verify environment creation and updating from environment.yml. Evidence: real `make env` create and update runs with Miniforge conda 26.9.4 on macOS arm64 (Ted, `feat/data-snapshots`); updated analysis environment verified with pinned Matplotlib by Suvan.
 - [x] Make all executes every implemented numbered notebook in dependency order with fresh kernels. Evidence: notebooks 01–07 executed by `make all` on Linux x86-64 (`docs/publication-record.md`).
 - [x] Set seeds for stochastic work. Evidence: seed 1592026, 2,000 tract-bootstrap replications per scenario, saved diagnostics and analysis manifest.
-- [ ] Demonstrate meaningful commits, branches, and actual team collaboration. Status: merged PRs contain commits by Suvan (#1–#3, #5–#8), Ted (#4), and Yiwei (#9–#14); James's follow-up commits are on the `analysis/*` branches awaiting review. No PR has been reviewed by a teammate.
+- [ ] Demonstrate meaningful commits, branches, and actual team collaboration. Status: merged PRs contain commits by Suvan (#1–#3, #5–#8), Ted (#4), Yiwei (#9–#14), and James (#15–#17). No PR has been reviewed by a teammate.
 - [x] Complete README setup, testing, execution, automation, website, PDF, and Binder instructions.
 - [ ] State code/content licenses and preserve third-party data terms. Status: `LICENSE` states MIT for code, CC BY 4.0 for original content, and the publishers' terms for data; team confirmation of this choice is pending.
 - [x] Exclude checkpoints, caches, environments, and accidental files from Git. Verified tracked-file audit.
