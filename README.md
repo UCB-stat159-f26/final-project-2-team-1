@@ -216,6 +216,6 @@ tracks each deliverable.
 Also verified: the GitHub Pages deployment (live site and PDF linked above)
 and a Binder launch in which the main report ran end to end.
 
-Still awaiting input: personal reflections from each member and team agreement
+Still awaiting input: personal reflections from Ted, Suvan, and Yiwei, team agreement
 on the contribution statements in the About notebook, the team's confirmation
 of the licensing choice, and the `ai-documentation.txt` file (Suvan).

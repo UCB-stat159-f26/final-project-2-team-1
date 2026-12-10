@@ -68,8 +68,8 @@ the generated markup and must be confirmed on the live site.
   formatting saved results, Markdown tables, and a drift check used by the
   report's last cell.
 - `notebooks/06_main_report.ipynb`: the single editable narrative source.
-- `notebooks/07_about.ipynb`: contributions from repository evidence; all
-  reflections marked as awaiting member input.
+- `notebooks/07_about.ipynb`: contributions from repository evidence;
+  reflections not yet supplied are marked as awaiting member input.
 - `_quarto.yml`, `index.qmd`, `reproduce.qmd`, `styles.css`: the website.
 - `src/berkeley_traffic/publish.py`, `tests/test_publish.py`, Makefile targets
   `website`, `pdf`, `publication-check`: rendering from executed copies.
@@ -130,7 +130,7 @@ of these pull requests occurred.
 
 ## Unresolved requirements
 
-- Personal reflections from Ted, Suvan, James, and Yiwei, in their own words.
+- Personal reflections from Ted, Suvan, and Yiwei, in their own words.
 - Team agreement on the contribution statements.
 - Team confirmation of the licensing choice recorded in `LICENSE`.
 - `ai-documentation.txt` (Suvan).
