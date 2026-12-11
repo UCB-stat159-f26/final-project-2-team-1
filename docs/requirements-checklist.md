@@ -13,7 +13,7 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 - [x] Provide one main report notebook with no significant computation. Evidence: `notebooks/06_main_report.ipynb` loads saved tables and figures through `berkeley_traffic.report`; its last cell verifies every quoted value; rendered to HTML and PDF from the same source (`docs/publication-record.md`).
 - [x] Explain data assumptions, statistical justification, and limitations in notebooks 03–05 and `docs/analysis-artifacts.md`, carried into the main report's data, model, and limitations sections.
 - [ ] Include actual contributions agreed upon by all members in an About notebook. Status: `notebooks/07_about.ipynb` states each member's contributions from repository evidence, including James's follow-up pull requests #15–#17; all-member agreement is pending.
-- [ ] Include a personal reflection from every member in that notebook. Status: James's, Suvan's, and Ted's reflections are included; Yiwei's is still awaiting member input.
+- [x] Include a personal reflection from every member in that notebook. Evidence: Ted (#22), Suvan (#20), James (#18), and Yiwei each added their own reflection to `notebooks/07_about.ipynb`.
 - [x] Verify environment creation and updating from environment.yml. Evidence: real `make env` create and update runs with Miniforge conda 26.9.4 on macOS arm64 (Ted, `feat/data-snapshots`); updated analysis environment verified with pinned Matplotlib by Suvan.
 - [x] Make all executes every implemented numbered notebook in dependency order with fresh kernels. Evidence: notebooks 01–07 executed by `make all` on Linux x86-64 (`docs/publication-record.md`).
 - [x] Set seeds for stochastic work. Evidence: seed 1592026, 2,000 tract-bootstrap replications per scenario, saved diagnostics and analysis manifest.
@@ -27,7 +27,7 @@ Source: [course instructions](../instructions.md). This checklist tracks evidenc
 
 ## Project 2 feedback carried forward
 
-- [ ] Missing reflection: all members supply authentic reflections.
+- [x] Missing reflection: all four members supplied their own reflections in their own pull requests.
 - [x] Inconsistent comments: documented analysis functions with consistent sample/scaling assumptions, supported by tests.
 - [x] Large code blocks: notebooks 03–05 use sectioned narrative and short analysis cells with imported model/bootstrap/sensitivity helpers.
 - [x] Code/scripts confusion: one reusable package, separate analysis notebooks.

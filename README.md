@@ -72,7 +72,7 @@ saved results only and is the single source of the website report and the PDF.
 [Analysis artifacts](docs/analysis-artifacts.md) lists the saved figures, model
 tables, sample definitions, uncertainty, and interpretation limits. The
 [About notebook](notebooks/07_about.ipynb) records author contributions and
-reflections; see [Status](#status) for what still awaits member input.
+reflections; see [Status](#status) for what still awaits team sign-off.
 
 ## Installation
 
@@ -217,6 +217,6 @@ Also verified: the GitHub Pages deployment (live site and PDF linked above)
 and Binder, where `make test` passed and `make all` executed notebooks
 01–07 end to end.
 
-Still awaiting input: the personal reflection from Yiwei, team agreement
-on the contribution statements in the About notebook, the team's confirmation
-of the licensing choice, and the `ai-documentation.txt` file (Suvan).
+All four personal reflections are in the About notebook. Still awaiting:
+a joint sign-off by all four members on the contribution statements, and
+the team's confirmation of the licensing choice.
