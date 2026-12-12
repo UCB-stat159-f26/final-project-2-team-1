@@ -217,6 +217,6 @@ Also verified: the GitHub Pages deployment (live site and PDF linked above)
 and Binder, where `make test` passed and `make all` executed notebooks
 01–07 end to end.
 
-All four personal reflections are in the About notebook. Still awaiting:
-a joint sign-off by all four members on the contribution statements, and
-the team's confirmation of the licensing choice.
+All four personal reflections are in the About notebook, and all four
+members confirmed the contribution statements on December 11, 2026. Still
+awaiting: the team's confirmation of the licensing choice.

@@ -161,6 +161,5 @@ of these pull requests occurred.
 
 ## Unresolved requirements
 
-- Team agreement on the contribution statements.
 - Team confirmation of the licensing choice recorded in `LICENSE`.
 - `ai-documentation.txt` (Suvan).
