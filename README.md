@@ -72,7 +72,7 @@ saved results only and is the single source of the website report and the PDF.
 [Analysis artifacts](docs/analysis-artifacts.md) lists the saved figures, model
 tables, sample definitions, uncertainty, and interpretation limits. The
 [About notebook](notebooks/07_about.ipynb) records author contributions and
-reflections; see [Status](#status) for what still awaits team sign-off.
+reflections. All four members agreed to the contributions and licenses.
 
 ## Installation
 
@@ -164,8 +164,7 @@ the notebooks in numeric order there.
 The modeling input is `data/processed/tract_month_panel.parquet`; a CSV companion
 and `tract_month_panel_strict.parquet` are also provided. Reconciliation and
 exclusion reports are in `outputs/audits/`. The data artifact manifest records
-hashes
-of frozen input manifests, implementation modules, and processed outputs.
+hashes of frozen input manifests, implementation modules, and processed outputs.
 `outputs/audits/analysis_manifest.json` also records exact analysis inputs,
 software versions, seed, sample rules, code, notebooks, and result hashes.
 
@@ -185,7 +184,7 @@ notebook 01 first. Use the installed project environment to avoid missing import
 | `data/processed/` | Prepared events, cached matches, spatial tables, and monthly panels |
 | `outputs/audits/` | Coverage, exclusions, geographic quality, and count reconciliation |
 | `outputs/figures/`, `outputs/tables/` | Saved descriptive figures, model intervals, bootstrap draws, and sensitivity results |
-| `docs/` | Data contracts, methods, artifact index, checklist, and the publication record |
+| `docs/` | Data contracts, methods, artifact index, and reproduction checks |
 | `_quarto.yml`, `index.qmd`, `reproduce.qmd`, `styles.css` | Quarto website definition |
 | `.github/workflows/` | GitHub Pages build and deployment |
 | `postBuild` | Binder package installation |
@@ -204,19 +203,10 @@ and the publisher's (absent) license text are recorded in
 [data/raw/README.md](data/raw/README.md) and
 [data/reference/README.md](data/reference/README.md).
 
-## Status
+## Verification
 
-Verified: tests, fresh-kernel execution of notebooks 01–07, floating-point
-reproduction of all result tables on Linux (byte-identical on macOS), and
-rendering of the website and PDF with all four author names. The
-[publication record](docs/publication-record.md) lists the commands, machines,
-and results, and the [requirements checklist](docs/requirements-checklist.md)
-tracks each deliverable.
-
-Also verified: the GitHub Pages deployment (live site and PDF linked above)
-and Binder, where `make test` passed and `make all` executed notebooks
-01–07 end to end.
-
-All four personal reflections are in the About notebook, and all four
-members confirmed the contribution statements on December 11, 2026. Still
-awaiting: the team's confirmation of the licensing choice.
+The [publication record](docs/publication-record.md) documents the macOS,
+Linux, and Binder runs, including numerical differences across platforms.
+The team ran all seven notebooks on Binder and verified the published HTML
+report and PDF. See [AI documentation](ai-documentation.txt) for how the team
+used coding assistants.

@@ -33,16 +33,16 @@ Routine runs never download data: the three BPD snapshots and the geographic ref
 [Quarto](https://quarto.org) renders the website from the notebooks, and the main report is additionally rendered to PDF through LaTeX.
 
 ```sh
-make website            # execute the notebooks through Quarto and render the site into _site/
-make pdf                # render the main report to notebooks/06_main_report.pdf under _site/
+make website            # execute the notebooks and render the site and PDF into _site/
+make pdf                # render the main report to build/06_main_report.pdf
 make publication-check  # tests, notebook execution, and a check that no build output is tracked
 ```
 
-`make website` requires Quarto 1.7 or later on the PATH, and `make pdf` additionally requires a LaTeX engine; `quarto install tinytex` provides one without a system TeX installation. The published site is rebuilt and deployed by a GitHub Actions workflow on every push to `main`.
+`make website` and `make pdf` both require Quarto 1.7 or later on the PATH and a LaTeX engine. `quarto install tinytex` provides one without a system TeX installation. The published site is rebuilt and deployed by a GitHub Actions workflow on every push to `main`.
 
 ## Run in the browser
 
-The [Binder](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-1/HEAD?urlpath=lab/tree/notebooks/06_main_report.ipynb) link starts a JupyterLab session with the pinned environment and the package installed, opened on the main report. Run the notebooks in numeric order there; the main report and About notebooks only read saved results and run in seconds.
+The [Binder](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-1/HEAD?urlpath=lab/tree/notebooks/06_main_report.ipynb) link starts a JupyterLab session with the pinned environment and the package installed, opened on the main report. Run the notebooks in numeric order there. The main report and About notebooks only read saved results and run in seconds.
 
 ## Licensing
 
